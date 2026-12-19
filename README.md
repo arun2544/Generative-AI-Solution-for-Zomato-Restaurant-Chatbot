@@ -168,57 +168,39 @@ For the evaluated LLM response:
 
 ```text
 zomato-rag-chatbot/
-│
 ├── app.py
 ├── main.py
 ├── requirements.txt
 ├── pytest.ini
 ├── .gitignore
-│
 ├── backend/
-│   ├── __init__.py
-│   └── main.py
-│
 ├── data/
-│   └── restaurant_data.csv
-│
 ├── scraper/
-│   └── test_zomato_scrapper.py
-│
 ├── src/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data_loader.py
-│   ├── rag_pipeline.py
-│   └── vector_db.py
-│
 ├── evals/
 │   ├── datasets/
 │   │   ├── rag_golden_dataset.json
 │   │   ├── rag_golden_dataset_expanded.json
 │   │   └── retrieval_dataset.json
-│   │
-│   ├── legacy/
+│   ├── deepeval/
+│   │   ├── evaluation_summary.py
+│   │   ├── eval_all_metrics.py
+│   │   ├── prepare_dataset.py
+│   │   └── results.jsonl
 │   ├── factual_claim_eval.py
-│   ├── generate_dashboard.py
 │   ├── groq_judge.py
-│   ├── reranking_eval.py
 │   ├── retrieval_eval.py
-│   ├── route_validation.py
 │   └── run_golden_evaluation.py
-│
 ├── reports/
 │   ├── graphs/
-│   ├── evaluation_dashboard.md
+│   │   ├── retrieval_comparison.png
+│   │   └── retrieval_latency.png
 │   ├── golden_evaluation.json
-│   ├── retrieval_evaluation.json
-│   ├── reranking_evaluation.json
-│   └── route_validation.json
-│
-└── scripts/
-    └── generate_synthetic_data.py
+│   └── retrieval_evaluation.json
+├── scripts/
+└── archive/
+    └── evals_backups/
 ```
-
 ---
 
 ## ⚙️ Installation and Setup
