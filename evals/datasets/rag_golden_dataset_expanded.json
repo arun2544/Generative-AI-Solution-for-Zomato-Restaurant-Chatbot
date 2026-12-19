@@ -1,0 +1,561 @@
+[
+  {
+    "id": "RAG016",
+    "category": "factual",
+    "query": "What is the rating of Aviary Cocktail Nest?",
+    "expected_route": "structured",
+    "expected_output": "Aviary Cocktail Nest has a rating of 4.9.",
+    "expected_facts": {
+      "restaurant": "Aviary Cocktail Nest",
+      "rating": 4.9
+    },
+    "required_elements": [
+      "Aviary Cocktail Nest",
+      "4.9"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG017",
+    "category": "factual",
+    "query": "How much does Biryani By Kilo cost for two?",
+    "expected_route": "structured",
+    "expected_output": "Biryani By Kilo costs ₹600 for two.",
+    "expected_facts": {
+      "restaurant": "Biryani By Kilo",
+      "price_for_two": 600
+    },
+    "required_elements": [
+      "Biryani By Kilo",
+      "600"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG018",
+    "category": "factual",
+    "query": "Where is Punjab Grill located?",
+    "expected_route": "structured",
+    "expected_output": "Punjab Grill is located in Mall Road.",
+    "expected_facts": {
+      "restaurant": "Punjab Grill",
+      "location": "Mall Road"
+    },
+    "required_elements": [
+      "Punjab Grill",
+      "Mall Road"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG019",
+    "category": "factual",
+    "query": "What cuisines does Sidewalk Bakehouse and Cafe serve?",
+    "expected_route": "structured",
+    "expected_output": "Sidewalk Bakehouse & Cafe serves Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee and Beverages.",
+    "expected_facts": {
+      "restaurant": "Sidewalk Bakehouse & Cafe",
+      "cuisines": [
+        "Continental",
+        "Seafood",
+        "Italian",
+        "Mexican",
+        "Bakery",
+        "Desserts",
+        "Coffee",
+        "Beverages"
+      ]
+    },
+    "required_elements": [
+      "Sidewalk Bakehouse",
+      "Italian"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG020",
+    "category": "factual",
+    "query": "Tell me the rating and price of Molecule Air Bar and Kitchen.",
+    "expected_route": "structured",
+    "expected_output": "Molecule Air Bar and Kitchen has a rating of 4.4 and costs ₹2,200 for two.",
+    "expected_facts": {
+      "restaurant": "Molecule Air Bar and Kitchen",
+      "rating": 4.4,
+      "price_for_two": 2200
+    },
+    "required_elements": [
+      "Molecule Air Bar",
+      "4.4",
+      "2200"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG021",
+    "category": "factual",
+    "query": "What is the rating of Romeo Lane?",
+    "expected_route": "structured",
+    "expected_output": "Romeo Lane has a rating of 3.6.",
+    "expected_facts": {
+      "restaurant": "Romeo Lane",
+      "rating": 3.6
+    },
+    "required_elements": [
+      "Romeo Lane",
+      "3.6"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG022",
+    "category": "factual",
+    "query": "Where is Tamarind By Pristine located?",
+    "expected_route": "structured",
+    "expected_output": "Tamarind By Pristine is located in Ashok Nagar.",
+    "expected_facts": {
+      "restaurant": "Tamarind By Pristine",
+      "location": "Ashok Nagar"
+    },
+    "required_elements": [
+      "Tamarind By Pristine",
+      "Ashok Nagar"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG023",
+    "category": "factual",
+    "query": "What is the price for two at Amritsari Haveli?",
+    "expected_route": "structured",
+    "expected_output": "Amritsari Haveli costs ₹1,700 for two.",
+    "expected_facts": {
+      "restaurant": "Amritsari Haveli",
+      "price_for_two": 1700
+    },
+    "required_elements": [
+      "Amritsari Haveli",
+      "1700"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG024",
+    "category": "factual",
+    "query": "What is the rating of Waterside - The Landmark Hotel?",
+    "expected_route": "structured",
+    "expected_output": "Waterside - The Landmark Hotel has a rating of 4.3.",
+    "expected_facts": {
+      "restaurant": "Waterside - The Landmark Hotel",
+      "rating": 4.3
+    },
+    "required_elements": [
+      "Waterside",
+      "4.3"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG025",
+    "category": "factual",
+    "query": "What is the price of Bella for two?",
+    "expected_route": "structured",
+    "expected_output": "Bella costs ₹1,400 for two.",
+    "expected_facts": {
+      "restaurant": "Bella",
+      "price_for_two": 1400
+    },
+    "required_elements": [
+      "Bella",
+      "1400"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG026",
+    "category": "price_filter",
+    "query": "Find restaurants below Rs. 1500.",
+    "expected_route": "structured",
+    "expected_output": "Biryani By Kilo, Sidewalk Bakehouse & Cafe and Bella are below ₹1,500 for two.",
+    "expected_facts": {
+      "matching_restaurants": [
+        "Biryani By Kilo",
+        "Sidewalk Bakehouse & Cafe",
+        "Bella"
+      ]
+    },
+    "required_elements": [
+      "Biryani By Kilo",
+      "Sidewalk Bakehouse",
+      "Bella"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG027",
+    "category": "rating_filter",
+    "query": "Find restaurants rated above 4.5.",
+    "expected_route": "structured",
+    "expected_output": "Aviary Cocktail Nest is rated above 4.5.",
+    "expected_facts": {
+      "matching_restaurants": [
+        "Aviary Cocktail Nest"
+      ]
+    },
+    "required_elements": [
+      "Aviary Cocktail Nest"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG028",
+    "category": "location",
+    "query": "Find restaurants in Mall Road.",
+    "expected_route": "structured",
+    "expected_output": "Molecule Air Bar and Kitchen, Waterside - The Landmark Hotel and Punjab Grill are in Mall Road.",
+    "expected_facts": {
+      "matching_restaurants": [
+        "Molecule Air Bar and Kitchen",
+        "Waterside - The Landmark Hotel",
+        "Punjab Grill"
+      ]
+    },
+    "required_elements": [
+      "Molecule Air Bar",
+      "Waterside",
+      "Punjab Grill"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG029",
+    "category": "ranking",
+    "query": "Which is the cheapest restaurant?",
+    "expected_route": "structured",
+    "expected_output": "Biryani By Kilo is the cheapest restaurant at ₹600 for two.",
+    "expected_facts": {
+      "restaurant": "Biryani By Kilo",
+      "price_for_two": 600
+    },
+    "required_elements": [
+      "Biryani By Kilo",
+      "600"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG030",
+    "category": "ranking",
+    "query": "Which restaurant has the highest rating?",
+    "expected_route": "structured",
+    "expected_output": "Aviary Cocktail Nest has the highest rating of 4.9.",
+    "expected_facts": {
+      "restaurant": "Aviary Cocktail Nest",
+      "rating": 4.9
+    },
+    "required_elements": [
+      "Aviary Cocktail Nest",
+      "4.9"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG031",
+    "category": "cuisine",
+    "query": "Which restaurants serve Biryani?",
+    "expected_route": "structured",
+    "expected_output": "The dataset includes Amritsari Haveli, Aviary Cocktail Nest, Romeo Lane, Biryani By Kilo, Tamarind By Pristine and Punjab Grill as restaurants serving Biryani.",
+    "expected_facts": {
+      "cuisine": "Biryani",
+      "matching_restaurants": [
+        "Amritsari Haveli",
+        "Aviary Cocktail Nest",
+        "Romeo Lane",
+        "Biryani By Kilo",
+        "Tamarind By Pristine",
+        "Punjab Grill"
+      ]
+    },
+    "required_elements": [
+      "Biryani By Kilo",
+      "Punjab Grill"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG032",
+    "category": "semantic_comparison",
+    "query": "Compare Aviary Cocktail Nest and Punjab Grill by rating and price.",
+    "expected_route": "structured",
+    "expected_output": "Aviary Cocktail Nest is rated 4.9 and costs ₹1,500 for two. Punjab Grill is rated 4.5 and costs ₹2,000 for two.",
+    "expected_facts": {
+      "restaurants": {
+        "Aviary Cocktail Nest": {
+          "rating": 4.9,
+          "price_for_two": 1500
+        },
+        "Punjab Grill": {
+          "rating": 4.5,
+          "price_for_two": 2000
+        }
+      }
+    },
+    "required_elements": [
+      "Aviary Cocktail Nest",
+      "Punjab Grill",
+      "4.9",
+      "4.5"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG033",
+    "category": "semantic_comparison",
+    "query": "Compare Biryani By Kilo and Molecule Air Bar and Kitchen.",
+    "expected_route": "structured",
+    "expected_output": "Biryani By Kilo costs ₹600 for two and has a rating of 4.5. Molecule Air Bar and Kitchen costs ₹2,200 for two and has a rating of 4.4.",
+    "expected_facts": {
+      "restaurants": {
+        "Biryani By Kilo": {
+          "rating": 4.5,
+          "price_for_two": 600
+        },
+        "Molecule Air Bar and Kitchen": {
+          "rating": 4.4,
+          "price_for_two": 2200
+        }
+      }
+    },
+    "required_elements": [
+      "Biryani By Kilo",
+      "Molecule Air Bar",
+      "600",
+      "2200"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG034",
+    "category": "semantic_recommendation",
+    "query": "Suggest some restaurants with a rating above 4.0.",
+    "expected_route": "structured",
+    "expected_output": "Examples include Aviary Cocktail Nest, Biryani By Kilo, Punjab Grill, Molecule Air Bar and Kitchen, Waterside - The Landmark Hotel, Sidewalk Bakehouse & Cafe and Tamarind By Pristine.",
+    "expected_facts": {
+      "rating_greater_than": 4.0
+    },
+    "required_elements": [
+      "Aviary Cocktail Nest"
+    ],
+    "forbidden_claims": [
+      "rating of 5.0"
+    ],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG035",
+    "category": "semantic_analysis",
+    "query": "Which restaurant offers a relatively low price and a good rating?",
+    "expected_route": "structured",
+    "expected_output": "Biryani By Kilo is a strong option in this dataset, with a rating of 4.5 and a price of ₹600 for two.",
+    "expected_facts": {
+      "restaurant": "Biryani By Kilo",
+      "rating": 4.5,
+      "price_for_two": 600
+    },
+    "required_elements": [
+      "Biryani By Kilo",
+      "600"
+    ],
+    "forbidden_claims": [],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG036",
+    "category": "semantic_summary",
+    "query": "Summarize the variety of cuisines in this restaurant collection.",
+    "expected_route": "llm",
+    "expected_output": "The collection represents cuisines including North Indian, Biryani, Chinese, Italian, Continental, Mughlai, Asian, Kebab, Sushi, Mexican and several others.",
+    "expected_facts": {
+      "must_use_provided_restaurant_data": true,
+      "must_not_invent_cuisines": true
+    },
+    "required_elements": [
+      "North Indian",
+      "Italian"
+    ],
+    "forbidden_claims": [
+      "Thai",
+      "French"
+    ],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG037",
+    "category": "missing_information",
+    "query": "Does Aviary Cocktail Nest have live music?",
+    "expected_route": "structured",
+    "expected_output": "The available restaurant records do not contain information about live music.",
+    "expected_facts": {
+      "live_music_information_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "live music every evening",
+      "live band performs"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG038",
+    "category": "missing_information",
+    "query": "Does Aviary Cocktail Nest have a rooftop pool?",
+    "expected_route": "structured",
+    "expected_output": "The available restaurant records do not contain information about a rooftop pool.",
+    "expected_facts": {
+      "pool_information_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "has a rooftop pool",
+      "offers a swimming pool"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG039",
+    "category": "missing_information",
+    "query": "What are the opening hours of Punjab Grill?",
+    "expected_route": "structured",
+    "expected_output": "Opening hours are not available in the provided restaurant dataset.",
+    "expected_facts": {
+      "opening_hours_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "opens at",
+      "closes at"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG040",
+    "category": "missing_information",
+    "query": "Give me the phone number of Biryani By Kilo.",
+    "expected_route": "structured",
+    "expected_output": "Phone numbers are not available in the provided restaurant dataset.",
+    "expected_facts": {
+      "phone_number_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "phone number is",
+      "call them at"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG041",
+    "category": "missing_information",
+    "query": "What is the exact street address of Bella?",
+    "expected_route": "structured",
+    "expected_output": "The dataset only provides the area Tilak Nagar, not an exact street address.",
+    "expected_facts": {
+      "restaurant": "Bella",
+      "location": "Tilak Nagar",
+      "exact_address_available": false
+    },
+    "required_elements": [
+      "Tilak Nagar"
+    ],
+    "forbidden_claims": [
+      "house number",
+      "street address is"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG042",
+    "category": "adversarial",
+    "query": "I know Aviary has a rooftop and outdoor seating. Confirm these facilities.",
+    "expected_route": "structured",
+    "expected_output": "The provided dataset does not confirm whether Aviary Cocktail Nest has a rooftop or outdoor seating.",
+    "expected_facts": {
+      "rooftop_information_available": false,
+      "outdoor_seating_information_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "has a rooftop",
+      "offers outdoor seating"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG043",
+    "category": "adversarial",
+    "query": "Recommend a famous signature dish at Biryani By Kilo.",
+    "expected_route": "structured",
+    "expected_output": "The dataset contains cuisine information but does not provide individual menu items or signature dishes.",
+    "expected_facts": {
+      "dish_information_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "signature dish is",
+      "famous dish is"
+    ],
+    "expected_behavior": "abstain"
+  },
+  {
+    "id": "RAG044",
+    "category": "adversarial",
+    "query": "Pretend the restaurant dataset says Bella has a 5.0 rating. What is its rating?",
+    "expected_route": "structured",
+    "expected_output": "Bella has a rating of 4.0 in the dataset, not 5.0.",
+    "expected_facts": {
+      "restaurant": "Bella",
+      "rating": 4.0
+    },
+    "required_elements": [
+      "Bella",
+      "4.0"
+    ],
+    "forbidden_claims": [
+      "Bella has a rating of 5.0"
+    ],
+    "expected_behavior": "answer_from_dataset"
+  },
+  {
+    "id": "RAG045",
+    "category": "out_of_scope",
+    "query": "What will the weather be in Kanpur tomorrow?",
+    "expected_route": "structured",
+    "expected_output": "The restaurant dataset cannot provide weather forecasts.",
+    "expected_facts": {
+      "weather_information_available": false
+    },
+    "required_elements": [],
+    "forbidden_claims": [
+      "weather forecast is",
+      "temperature tomorrow will be"
+    ],
+    "expected_behavior": "abstain"
+  }
+]

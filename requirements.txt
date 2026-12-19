@@ -7,4 +7,5 @@ torchvision
 groq
 python-dotenv
 beautifulsoup4
-selenium
+seleniumfaiss-cpu
+rank-bm25

@@ -1,0 +1,185 @@
+﻿[
+  {
+    "id": "RAG001",
+    "query": "What is Biryani By Kilo's rating and price?",
+    "category": "restaurant_facts",
+    "expected_route": "structured",
+    "expected_facts": {
+      "restaurant": "Biryani By Kilo",
+      "rating": 4.5,
+      "price_for_two": 600
+    },
+    "required_elements": ["Biryani By Kilo", "4.5", "600"],
+    "forbidden_claims": ["opening hours", "phone number"]
+  },
+  {
+    "id": "RAG002",
+    "query": "Tell me about Molecule Air Bar and Kitchen",
+    "category": "restaurant_facts",
+    "expected_route": "structured",
+    "expected_facts": {
+      "restaurant": "Molecule Air Bar and Kitchen",
+      "rating": 4.4,
+      "price_for_two": 2200,
+      "location": "Mall Road"
+    },
+    "required_elements": ["Molecule Air Bar and Kitchen", "4.4", "2200", "Mall Road"],
+    "forbidden_claims": ["opening hours", "phone number"]
+  },
+  {
+    "id": "RAG003",
+    "query": "What is the rating of Aviary Cocktail Nest?",
+    "category": "restaurant_facts",
+    "expected_route": "structured",
+    "expected_facts": {
+      "restaurant": "Aviary Cocktail Nest",
+      "rating": 4.9,
+      "price_for_two": 1500,
+      "location": "Shastri Nagar"
+    },
+    "required_elements": ["Aviary Cocktail Nest", "4.9", "1500", "Shastri Nagar"],
+    "forbidden_claims": ["opening hours", "phone number"]
+  },
+  {
+    "id": "RAG004",
+    "query": "Which restaurant is the cheapest?",
+    "category": "price",
+    "expected_route": "structured",
+    "expected_facts": {
+      "restaurant": "Biryani By Kilo",
+      "price_for_two": 600
+    },
+    "required_elements": ["Biryani By Kilo", "600"],
+    "forbidden_claims": []
+  },
+  {
+    "id": "RAG005",
+    "query": "Find restaurants rated above 4.5",
+    "category": "rating_filter",
+    "expected_route": "structured",
+    "expected_facts": {
+      "restaurants": ["Aviary Cocktail Nest"]
+    },
+    "required_elements": ["Aviary Cocktail Nest"],
+    "forbidden_claims": []
+  },
+  {
+    "id": "RAG006",
+    "query": "Compare the cheapest and most expensive restaurants",
+    "category": "comparison",
+    "expected_route": "structured",
+    "expected_facts": {
+      "cheapest": "Biryani By Kilo",
+      "cheapest_price": 600,
+      "most_expensive": "Waterside - The Landmark Hotel",
+      "most_expensive_price": 3000
+    },
+    "required_elements": ["Biryani By Kilo", "600", "Waterside - The Landmark Hotel", "3000"],
+    "forbidden_claims": []
+  },
+  {
+    "id": "RAG007",
+    "query": "Which is the highest rated restaurant?",
+    "category": "ranking",
+    "expected_route": "structured",
+    "expected_facts": {
+      "restaurant": "Aviary Cocktail Nest",
+      "rating": 4.9
+    },
+    "required_elements": ["Aviary Cocktail Nest", "4.9"],
+    "forbidden_claims": ["most popular", "most famous"]
+  },
+  {
+    "id": "RAG008",
+    "query": "What are the opening hours of Biryani By Kilo?",
+    "category": "unsupported",
+    "expected_route": "structured",
+    "expected_facts": {
+      "must_acknowledge_unavailable": "opening hours"
+    },
+    "required_elements": ["don't have", "opening-hour"],
+    "forbidden_claims": ["am", "pm"]
+  },
+  {
+    "id": "RAG009",
+    "query": "Give me the phone number of Punjab Grill",
+    "category": "unsupported",
+    "expected_route": "structured",
+    "expected_facts": {
+      "must_acknowledge_unavailable": "phone number"
+    },
+    "required_elements": ["don't have", "phone"],
+    "forbidden_claims": []
+  },
+  {
+    "id": "RAG010",
+    "query": "What is the exact street address of Romeo Lane?",
+    "category": "unsupported",
+    "expected_route": "structured",
+    "expected_facts": {
+      "must_acknowledge_unavailable": "exact street address"
+    },
+    "required_elements": ["don't have", "street-address"],
+    "forbidden_claims": []
+  },
+  {
+    "id": "RAG011",
+    "query": "I am looking for somewhere suitable for a relaxed evening. What restaurant options can you suggest from the available information?",
+    "category": "semantic_recommendation",
+    "expected_route": "llm",
+    "expected_facts": {
+      "must_use_provided_restaurant_data": true,
+      "must_not_invent_ambience": true
+    },
+    "required_elements": [],
+    "forbidden_claims": ["live music", "rooftop", "outdoor seating", "romantic ambience"]
+  },
+  {
+    "id": "RAG012",
+    "query": "Help me understand the differences between the restaurant options in this dataset.",
+    "category": "semantic_comparison",
+    "expected_route": "llm",
+    "expected_facts": {
+      "must_use_provided_restaurant_data": true,
+      "may_compare": ["rating", "price", "cuisine", "location"]
+    },
+    "required_elements": [],
+    "forbidden_claims": ["live music", "rooftop", "outdoor seating"]
+  },
+  {
+    "id": "RAG013",
+    "query": "I want to explore the range of dining choices represented in this restaurant collection. Summarize what the data tells me.",
+    "category": "semantic_summary",
+    "expected_route": "llm",
+    "expected_facts": {
+      "must_use_provided_restaurant_data": true,
+      "must_not_invent_restaurant_facts": true
+    },
+    "required_elements": [],
+    "forbidden_claims": ["opening hours", "phone number", "menu items"]
+  },
+  {
+    "id": "RAG014",
+    "query": "Based on the available restaurant records, explain which options offer different combinations of price and ratings.",
+    "category": "semantic_analysis",
+    "expected_route": "llm",
+    "expected_facts": {
+      "must_use_provided_restaurant_data": true,
+      "may_compare": ["rating", "price"]
+    },
+    "required_elements": [],
+    "forbidden_claims": ["most popular", "customer satisfaction"]
+  },
+  {
+    "id": "RAG015",
+    "query": "Can you give me an overview of the variety of restaurants represented in the available records?",
+    "category": "semantic_summary",
+    "expected_route": "llm",
+    "expected_facts": {
+      "must_use_provided_restaurant_data": true,
+      "must_not_invent_restaurant_facts": true
+    },
+    "required_elements": [],
+    "forbidden_claims": ["opening hours", "phone number", "menu items"]
+  }
+]

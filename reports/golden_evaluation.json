@@ -1,0 +1,1561 @@
+{
+  "generated_at": "2026-12-19T19:45:21.254374+00:00",
+  "dataset": "evals\\datasets\\rag_golden_dataset_expanded.json",
+  "summary": {
+    "factual_evaluation_cases": 1,
+    "factual_evaluation_passed": 1,
+    "factual_evaluation_failed": 0,
+    "factual_evaluation_accuracy": 100.0,
+    "total_cases": 30,
+    "deterministic_passed": 30,
+    "deterministic_failed": 0,
+    "answer_quality_accuracy": 100.0,
+    "route_passed": 30,
+    "route_accuracy": 100.0,
+    "abstention_cases": 8,
+    "abstention_passed": 8,
+    "abstention_accuracy": 100.0,
+    "llm_cases": 1,
+    "average_llm_latency_ms": 1643.39
+  },
+  "results": [
+    {
+      "id": "RAG016",
+      "category": "factual",
+      "query": "What is the rating of Aviary Cocktail Nest?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Aviary Cocktail Nest\n\n⭐ **Rating:** 4.9\n\n💰 **Price:** ₹1500 for two\n\n🍴 **Cuisine:** North Indian, Biryani, Italian, Asian, Pizza, Desserts\n\n📍 **Area:** Shastri Nagar\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/aviary-cocktail-nest-shastri-nagar/info)",
+      "expected_output": "Aviary Cocktail Nest has a rating of 4.9.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Required element: Aviary Cocktail Nest"
+        },
+        {
+          "check": "required:4.9",
+          "passed": true,
+          "detail": "Required element: 4.9"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Aviary Cocktail Nest"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 4.9"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG017",
+      "category": "factual",
+      "query": "How much does Biryani By Kilo cost for two?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Biryani By Kilo\n\n⭐ **Rating:** 4.5\n\n💰 **Price:** ₹600 for two\n\n🍴 **Cuisine:** Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\n📍 **Area:** Fazalganj\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/biryani-by-kilo-fazalganj/info)",
+      "expected_output": "Biryani By Kilo costs ₹600 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Biryani By Kilo",
+          "passed": true,
+          "detail": "Required element: Biryani By Kilo"
+        },
+        {
+          "check": "required:600",
+          "passed": true,
+          "detail": "Required element: 600"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Biryani By Kilo"
+        },
+        {
+          "check": "price_for_two",
+          "passed": true,
+          "detail": "Expected price for two: 600"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG018",
+      "category": "factual",
+      "query": "Where is Punjab Grill located?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Punjab Grill\n\n⭐ **Rating:** 4.5\n\n💰 **Price:** ₹2000 for two\n\n🍴 **Cuisine:** North Indian, Kebab, Biryani, Mughlai\n\n📍 **Area:** Mall Road\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/punjab-grill-mall-road/info)",
+      "expected_output": "Punjab Grill is located in Mall Road.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Punjab Grill",
+          "passed": true,
+          "detail": "Required element: Punjab Grill"
+        },
+        {
+          "check": "required:Mall Road",
+          "passed": true,
+          "detail": "Required element: Mall Road"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Punjab Grill"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG019",
+      "category": "factual",
+      "query": "What cuisines does Sidewalk Bakehouse and Cafe serve?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant_cuisines",
+      "answer": "### Cuisines at Sidewalk Bakehouse & Cafe\\n\\nContinental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee, Beverages",
+      "expected_output": "Sidewalk Bakehouse & Cafe serves Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee and Beverages.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Sidewalk Bakehouse",
+          "passed": true,
+          "detail": "Required element: Sidewalk Bakehouse"
+        },
+        {
+          "check": "required:Italian",
+          "passed": true,
+          "detail": "Required element: Italian"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Sidewalk Bakehouse & Cafe"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG020",
+      "category": "factual",
+      "query": "Tell me the rating and price of Molecule Air Bar and Kitchen.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Molecule Air Bar and Kitchen\n\n⭐ **Rating:** 4.4\n\n💰 **Price:** ₹2200 for two\n\n🍴 **Cuisine:** North Indian, Chinese, Continental\n\n📍 **Area:** Mall Road\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/molecule-air-bar-and-kitchen-mall-road/info)",
+      "expected_output": "Molecule Air Bar and Kitchen has a rating of 4.4 and costs ₹2,200 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Molecule Air Bar",
+          "passed": true,
+          "detail": "Required element: Molecule Air Bar"
+        },
+        {
+          "check": "required:4.4",
+          "passed": true,
+          "detail": "Required element: 4.4"
+        },
+        {
+          "check": "required:2200",
+          "passed": true,
+          "detail": "Required element: 2200"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Molecule Air Bar and Kitchen"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 4.4"
+        },
+        {
+          "check": "price_for_two",
+          "passed": true,
+          "detail": "Expected price for two: 2200"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG021",
+      "category": "factual",
+      "query": "What is the rating of Romeo Lane?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Romeo Lane\n\n⭐ **Rating:** 3.6\n\n💰 **Price:** ₹1800 for two\n\n🍴 **Cuisine:** Italian, Continental, North Indian, Biryani, Chinese, Sushi, Salad, Desserts\n\n📍 **Area:** Tilak Nagar\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/romeo-lane-tilak-nagar/info)",
+      "expected_output": "Romeo Lane has a rating of 3.6.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Romeo Lane",
+          "passed": true,
+          "detail": "Required element: Romeo Lane"
+        },
+        {
+          "check": "required:3.6",
+          "passed": true,
+          "detail": "Required element: 3.6"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Romeo Lane"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 3.6"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG022",
+      "category": "factual",
+      "query": "Where is Tamarind By Pristine located?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Tamarind By Pristine\n\n⭐ **Rating:** 4.1\n\n💰 **Price:** ₹2100 for two\n\n🍴 **Cuisine:** North Indian, Mughlai, Chinese, Continental, Asian, Biryani, Desserts, Sushi\n\n📍 **Area:** Ashok Nagar\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/tamarind-by-pristine-ashok-nagar/info)",
+      "expected_output": "Tamarind By Pristine is located in Ashok Nagar.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Tamarind By Pristine",
+          "passed": true,
+          "detail": "Required element: Tamarind By Pristine"
+        },
+        {
+          "check": "required:Ashok Nagar",
+          "passed": true,
+          "detail": "Required element: Ashok Nagar"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Tamarind By Pristine"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG023",
+      "category": "factual",
+      "query": "What is the price for two at Amritsari Haveli?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Amritsari Haveli\n\n⭐ **Rating:** 3.9\n\n💰 **Price:** ₹1700 for two\n\n🍴 **Cuisine:** North Indian, Biryani, Continental, Chinese, Mughlai, Cafe\n\n📍 **Area:** Lajpat Nagar\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/amritsari-haveli-lajpat-nagar/info)",
+      "expected_output": "Amritsari Haveli costs ₹1,700 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Amritsari Haveli",
+          "passed": true,
+          "detail": "Required element: Amritsari Haveli"
+        },
+        {
+          "check": "required:1700",
+          "passed": true,
+          "detail": "Required element: 1700"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Amritsari Haveli"
+        },
+        {
+          "check": "price_for_two",
+          "passed": true,
+          "detail": "Expected price for two: 1700"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG024",
+      "category": "factual",
+      "query": "What is the rating of Waterside - The Landmark Hotel?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Waterside - The Landmark Hotel\n\n⭐ **Rating:** 4.3\n\n💰 **Price:** ₹3000 for two\n\n🍴 **Cuisine:** North Indian, Chinese, Fast Food, Continental, Beverages, Desserts\n\n📍 **Area:** Mall Road\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/waterside-the-landmark-hotel-mall-road/info)",
+      "expected_output": "Waterside - The Landmark Hotel has a rating of 4.3.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Waterside",
+          "passed": true,
+          "detail": "Required element: Waterside"
+        },
+        {
+          "check": "required:4.3",
+          "passed": true,
+          "detail": "Required element: 4.3"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Waterside - The Landmark Hotel"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 4.3"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG025",
+      "category": "factual",
+      "query": "What is the price of Bella for two?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Bella\n\n⭐ **Rating:** 4.0\n\n💰 **Price:** ₹1400 for two\n\n🍴 **Cuisine:** North Indian, Fast Food, Chinese\n\n📍 **Area:** Tilak Nagar\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/bella-tilak-nagar/info)",
+      "expected_output": "Bella costs ₹1,400 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Bella",
+          "passed": true,
+          "detail": "Required element: Bella"
+        },
+        {
+          "check": "required:1400",
+          "passed": true,
+          "detail": "Required element: 1400"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Bella"
+        },
+        {
+          "check": "price_for_two",
+          "passed": true,
+          "detail": "Expected price for two: 1400"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG026",
+      "category": "price_filter",
+      "query": "Find restaurants below Rs. 1500.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "filter",
+      "answer": "### Price Filter\n\nPrice below Rs. 1,500 for two\n\n**1. Biryani By Kilo**\n\nRating: 4.5\n\nPrice: Rs. 600 for two\n\nCuisine: Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\nArea: Fazalganj\n\n**2. Sidewalk Bakehouse & Cafe**\n\nRating: 4.2\n\nPrice: Rs. 1300 for two\n\nCuisine: Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee, Beverages\n\nArea: Swaroop Nagar\n\n**3. Bella**\n\nRating: 4.0\n\nPrice: Rs. 1400 for two\n\nCuisine: North Indian, Fast Food, Chinese\n\nArea: Tilak Nagar\n\n",
+      "expected_output": "Biryani By Kilo, Sidewalk Bakehouse & Cafe and Bella are below ₹1,500 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Biryani By Kilo",
+          "passed": true,
+          "detail": "Required element: Biryani By Kilo"
+        },
+        {
+          "check": "required:Sidewalk Bakehouse",
+          "passed": true,
+          "detail": "Required element: Sidewalk Bakehouse"
+        },
+        {
+          "check": "required:Bella",
+          "passed": true,
+          "detail": "Required element: Bella"
+        },
+        {
+          "check": "matching_restaurant:Biryani By Kilo",
+          "passed": true,
+          "detail": "Expected restaurant in results: Biryani By Kilo"
+        },
+        {
+          "check": "matching_restaurant:Sidewalk Bakehouse & Cafe",
+          "passed": true,
+          "detail": "Expected restaurant in results: Sidewalk Bakehouse & Cafe"
+        },
+        {
+          "check": "matching_restaurant:Bella",
+          "passed": true,
+          "detail": "Expected restaurant in results: Bella"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG027",
+      "category": "rating_filter",
+      "query": "Find restaurants rated above 4.5.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "filter",
+      "answer": "### Rating Filter\n\nRating above 4.5\n\n**1. Aviary Cocktail Nest**\n\nRating: 4.9\n\nPrice: Rs. 1500 for two\n\nCuisine: North Indian, Biryani, Italian, Asian, Pizza, Desserts\n\nArea: Shastri Nagar\n\n",
+      "expected_output": "Aviary Cocktail Nest is rated above 4.5.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Required element: Aviary Cocktail Nest"
+        },
+        {
+          "check": "matching_restaurant:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Expected restaurant in results: Aviary Cocktail Nest"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG028",
+      "category": "location",
+      "query": "Find restaurants in Mall Road.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "location",
+      "answer": "### 📍 Restaurants in Mall Road\n\n**1. Molecule Air Bar and Kitchen**\n\n⭐ Rating: 4.4\n\n💰 Price: ₹2200 for two\n\n🍴 Cuisine: North Indian, Chinese, Continental\n\n**2. Waterside - The Landmark Hotel**\n\n⭐ Rating: 4.3\n\n💰 Price: ₹3000 for two\n\n🍴 Cuisine: North Indian, Chinese, Fast Food, Continental, Beverages, Desserts\n\n**3. Punjab Grill**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹2000 for two\n\n🍴 Cuisine: North Indian, Kebab, Biryani, Mughlai\n\n",
+      "expected_output": "Molecule Air Bar and Kitchen, Waterside - The Landmark Hotel and Punjab Grill are in Mall Road.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Molecule Air Bar",
+          "passed": true,
+          "detail": "Required element: Molecule Air Bar"
+        },
+        {
+          "check": "required:Waterside",
+          "passed": true,
+          "detail": "Required element: Waterside"
+        },
+        {
+          "check": "required:Punjab Grill",
+          "passed": true,
+          "detail": "Required element: Punjab Grill"
+        },
+        {
+          "check": "matching_restaurant:Molecule Air Bar and Kitchen",
+          "passed": true,
+          "detail": "Expected restaurant in results: Molecule Air Bar and Kitchen"
+        },
+        {
+          "check": "matching_restaurant:Waterside - The Landmark Hotel",
+          "passed": true,
+          "detail": "Expected restaurant in results: Waterside - The Landmark Hotel"
+        },
+        {
+          "check": "matching_restaurant:Punjab Grill",
+          "passed": true,
+          "detail": "Expected restaurant in results: Punjab Grill"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG029",
+      "category": "ranking",
+      "query": "Which is the cheapest restaurant?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "single",
+      "answer": "### 💰 Cheapest Restaurant\n\n**Biryani By Kilo**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹600 for two\n\n🍴 Cuisine: Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\n📍 Area: Fazalganj",
+      "expected_output": "Biryani By Kilo is the cheapest restaurant at ₹600 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Biryani By Kilo",
+          "passed": true,
+          "detail": "Required element: Biryani By Kilo"
+        },
+        {
+          "check": "required:600",
+          "passed": true,
+          "detail": "Required element: 600"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Biryani By Kilo"
+        },
+        {
+          "check": "price_for_two",
+          "passed": true,
+          "detail": "Expected price for two: 600"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG030",
+      "category": "ranking",
+      "query": "Which restaurant has the highest rating?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "ranked",
+      "answer": "### ⭐ Highly Rated Restaurants\n\nRatings are used as the ranking signal; the dataset does not measure fame or popularity.\n\n**1. Aviary Cocktail Nest**\n\n⭐ Rating: 4.9\n\n💰 Price: ₹1500 for two\n\n🍴 Cuisine: North Indian, Biryani, Italian, Asian, Pizza, Desserts\n\n📍 Area: Shastri Nagar\n\n**2. Biryani By Kilo**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹600 for two\n\n🍴 Cuisine: Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\n📍 Area: Fazalganj\n\n**3. Punjab Grill**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹2000 for two\n\n🍴 Cuisine: North Indian, Kebab, Biryani, Mughlai\n\n📍 Area: Mall Road\n\n**4. Molecule Air Bar and Kitchen**\n\n⭐ Rating: 4.4\n\n💰 Price: ₹2200 for two\n\n🍴 Cuisine: North Indian, Chinese, Continental\n\n📍 Area: Mall Road\n\n**5. Waterside - The Landmark Hotel**\n\n⭐ Rating: 4.3\n\n💰 Price: ₹3000 for two\n\n🍴 Cuisine: North Indian, Chinese, Fast Food, Continental, Beverages, Desserts\n\n📍 Area: Mall Road\n\n",
+      "expected_output": "Aviary Cocktail Nest has the highest rating of 4.9.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Required element: Aviary Cocktail Nest"
+        },
+        {
+          "check": "required:4.9",
+          "passed": true,
+          "detail": "Required element: 4.9"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Aviary Cocktail Nest"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 4.9"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG031",
+      "category": "cuisine",
+      "query": "Which restaurants serve Biryani?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "cuisine",
+      "answer": "### 🍴 Biryani Restaurants\n\n**1. Amritsari Haveli**\n\n⭐ Rating: 3.9\n\n💰 Price: ₹1700 for two\n\n📍 Area: Lajpat Nagar\n\n**2. Aviary Cocktail Nest**\n\n⭐ Rating: 4.9\n\n💰 Price: ₹1500 for two\n\n📍 Area: Shastri Nagar\n\n**3. Romeo Lane**\n\n⭐ Rating: 3.6\n\n💰 Price: ₹1800 for two\n\n📍 Area: Tilak Nagar\n\n**4. Biryani By Kilo**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹600 for two\n\n📍 Area: Fazalganj\n\n**5. Tamarind By Pristine**\n\n⭐ Rating: 4.1\n\n💰 Price: ₹2100 for two\n\n📍 Area: Ashok Nagar\n\n**6. Punjab Grill**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹2000 for two\n\n📍 Area: Mall Road\n\n",
+      "expected_output": "The dataset includes Amritsari Haveli, Aviary Cocktail Nest, Romeo Lane, Biryani By Kilo, Tamarind By Pristine and Punjab Grill as restaurants serving Biryani.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Biryani By Kilo",
+          "passed": true,
+          "detail": "Required element: Biryani By Kilo"
+        },
+        {
+          "check": "required:Punjab Grill",
+          "passed": true,
+          "detail": "Required element: Punjab Grill"
+        },
+        {
+          "check": "matching_restaurant:Amritsari Haveli",
+          "passed": true,
+          "detail": "Expected restaurant in results: Amritsari Haveli"
+        },
+        {
+          "check": "matching_restaurant:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Expected restaurant in results: Aviary Cocktail Nest"
+        },
+        {
+          "check": "matching_restaurant:Romeo Lane",
+          "passed": true,
+          "detail": "Expected restaurant in results: Romeo Lane"
+        },
+        {
+          "check": "matching_restaurant:Biryani By Kilo",
+          "passed": true,
+          "detail": "Expected restaurant in results: Biryani By Kilo"
+        },
+        {
+          "check": "matching_restaurant:Tamarind By Pristine",
+          "passed": true,
+          "detail": "Expected restaurant in results: Tamarind By Pristine"
+        },
+        {
+          "check": "matching_restaurant:Punjab Grill",
+          "passed": true,
+          "detail": "Expected restaurant in results: Punjab Grill"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG032",
+      "category": "semantic_comparison",
+      "query": "Compare Aviary Cocktail Nest and Punjab Grill by rating and price.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "comparison",
+      "answer": "### Restaurant Comparison\n\n**Aviary Cocktail Nest**\n\nRating: 4.9\n\nPrice: Rs. 1500 for two\n\nCuisine: North Indian, Biryani, Italian, Asian, Pizza, Desserts\n\nArea: Shastri Nagar\n\n---\n\n**Punjab Grill**\n\nRating: 4.5\n\nPrice: Rs. 2000 for two\n\nCuisine: North Indian, Kebab, Biryani, Mughlai\n\nArea: Mall Road\n\n---\n\n",
+      "expected_output": "Aviary Cocktail Nest is rated 4.9 and costs ₹1,500 for two. Punjab Grill is rated 4.5 and costs ₹2,000 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Required element: Aviary Cocktail Nest"
+        },
+        {
+          "check": "required:Punjab Grill",
+          "passed": true,
+          "detail": "Required element: Punjab Grill"
+        },
+        {
+          "check": "required:4.9",
+          "passed": true,
+          "detail": "Required element: 4.9"
+        },
+        {
+          "check": "required:4.5",
+          "passed": true,
+          "detail": "Required element: 4.5"
+        },
+        {
+          "check": "comparison_restaurant:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Expected comparison restaurant: Aviary Cocktail Nest"
+        },
+        {
+          "check": "Aviary Cocktail Nest:rating",
+          "passed": true,
+          "detail": "Expected rating for Aviary Cocktail Nest: 4.9"
+        },
+        {
+          "check": "Aviary Cocktail Nest:price_for_two",
+          "passed": true,
+          "detail": "Expected price_for_two for Aviary Cocktail Nest: 1500"
+        },
+        {
+          "check": "comparison_restaurant:Punjab Grill",
+          "passed": true,
+          "detail": "Expected comparison restaurant: Punjab Grill"
+        },
+        {
+          "check": "Punjab Grill:rating",
+          "passed": true,
+          "detail": "Expected rating for Punjab Grill: 4.5"
+        },
+        {
+          "check": "Punjab Grill:price_for_two",
+          "passed": true,
+          "detail": "Expected price_for_two for Punjab Grill: 2000"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG033",
+      "category": "semantic_comparison",
+      "query": "Compare Biryani By Kilo and Molecule Air Bar and Kitchen.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "comparison",
+      "answer": "### Restaurant Comparison\n\n**Molecule Air Bar and Kitchen**\n\nRating: 4.4\n\nPrice: Rs. 2200 for two\n\nCuisine: North Indian, Chinese, Continental\n\nArea: Mall Road\n\n---\n\n**Biryani By Kilo**\n\nRating: 4.5\n\nPrice: Rs. 600 for two\n\nCuisine: Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\nArea: Fazalganj\n\n---\n\n",
+      "expected_output": "Biryani By Kilo costs ₹600 for two and has a rating of 4.5. Molecule Air Bar and Kitchen costs ₹2,200 for two and has a rating of 4.4.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Biryani By Kilo",
+          "passed": true,
+          "detail": "Required element: Biryani By Kilo"
+        },
+        {
+          "check": "required:Molecule Air Bar",
+          "passed": true,
+          "detail": "Required element: Molecule Air Bar"
+        },
+        {
+          "check": "required:600",
+          "passed": true,
+          "detail": "Required element: 600"
+        },
+        {
+          "check": "required:2200",
+          "passed": true,
+          "detail": "Required element: 2200"
+        },
+        {
+          "check": "comparison_restaurant:Biryani By Kilo",
+          "passed": true,
+          "detail": "Expected comparison restaurant: Biryani By Kilo"
+        },
+        {
+          "check": "Biryani By Kilo:rating",
+          "passed": true,
+          "detail": "Expected rating for Biryani By Kilo: 4.5"
+        },
+        {
+          "check": "Biryani By Kilo:price_for_two",
+          "passed": true,
+          "detail": "Expected price_for_two for Biryani By Kilo: 600"
+        },
+        {
+          "check": "comparison_restaurant:Molecule Air Bar and Kitchen",
+          "passed": true,
+          "detail": "Expected comparison restaurant: Molecule Air Bar and Kitchen"
+        },
+        {
+          "check": "Molecule Air Bar and Kitchen:rating",
+          "passed": true,
+          "detail": "Expected rating for Molecule Air Bar and Kitchen: 4.4"
+        },
+        {
+          "check": "Molecule Air Bar and Kitchen:price_for_two",
+          "passed": true,
+          "detail": "Expected price_for_two for Molecule Air Bar and Kitchen: 2200"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG034",
+      "category": "semantic_recommendation",
+      "query": "Suggest some restaurants with a rating above 4.0.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "filter",
+      "answer": "### Rating Filter\n\nRating above 4.0\n\n**1. Aviary Cocktail Nest**\n\nRating: 4.9\n\nPrice: Rs. 1500 for two\n\nCuisine: North Indian, Biryani, Italian, Asian, Pizza, Desserts\n\nArea: Shastri Nagar\n\n**2. Punjab Grill**\n\nRating: 4.5\n\nPrice: Rs. 2000 for two\n\nCuisine: North Indian, Kebab, Biryani, Mughlai\n\nArea: Mall Road\n\n**3. Biryani By Kilo**\n\nRating: 4.5\n\nPrice: Rs. 600 for two\n\nCuisine: Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\nArea: Fazalganj\n\n**4. Molecule Air Bar and Kitchen**\n\nRating: 4.4\n\nPrice: Rs. 2200 for two\n\nCuisine: North Indian, Chinese, Continental\n\nArea: Mall Road\n\n**5. Waterside - The Landmark Hotel**\n\nRating: 4.3\n\nPrice: Rs. 3000 for two\n\nCuisine: North Indian, Chinese, Fast Food, Continental, Beverages, Desserts\n\nArea: Mall Road\n\n**6. Sidewalk Bakehouse & Cafe**\n\nRating: 4.2\n\nPrice: Rs. 1300 for two\n\nCuisine: Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee, Beverages\n\nArea: Swaroop Nagar\n\n**7. Tamarind By Pristine**\n\nRating: 4.1\n\nPrice: Rs. 2100 for two\n\nCuisine: North Indian, Mughlai, Chinese, Continental, Asian, Biryani, Desserts, Sushi\n\nArea: Ashok Nagar\n\n",
+      "expected_output": "Examples include Aviary Cocktail Nest, Biryani By Kilo, Punjab Grill, Molecule Air Bar and Kitchen, Waterside - The Landmark Hotel, Sidewalk Bakehouse & Cafe and Tamarind By Pristine.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Aviary Cocktail Nest",
+          "passed": true,
+          "detail": "Required element: Aviary Cocktail Nest"
+        },
+        {
+          "check": "forbidden:rating of 5.0",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "rating_threshold",
+          "passed": true,
+          "detail": "All returned restaurants must have rating above 4.0"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG035",
+      "category": "semantic_analysis",
+      "query": "Which restaurant offers a relatively low price and a good rating?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "single",
+      "answer": "### Best Price-Rating Balance\n\n**Biryani By Kilo**\n\n⭐ Rating: 4.5\n\n💰 Price: ₹600 for two\n\n🍴 Cuisine: Biryani, Hyderabadi, Kebab, North Indian, Ice Cream, Desserts\n\n📍 Area: Fazalganj",
+      "expected_output": "Biryani By Kilo is a strong option in this dataset, with a rating of 4.5 and a price of ₹600 for two.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Biryani By Kilo",
+          "passed": true,
+          "detail": "Required element: Biryani By Kilo"
+        },
+        {
+          "check": "required:600",
+          "passed": true,
+          "detail": "Required element: 600"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Biryani By Kilo"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 4.5"
+        },
+        {
+          "check": "price_for_two",
+          "passed": true,
+          "detail": "Expected price for two: 600"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG036",
+      "category": "semantic_summary",
+      "query": "Summarize the variety of cuisines in this restaurant collection.",
+      "expected_route": "llm",
+      "actual_route": "llm",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": null,
+      "answer": "**Cuisines represented across the Kanpur restaurants**\n\n- Italian  \n- Continental  \n- North Indian  \n- Biryani  \n- Chinese  \n- Sushi  \n- Salad  \n- Desserts  \n- Mughlai  \n- Asian  \n- Pizza  \n- Seafood  \n- Mexican  \n- Bakery  \n- Coffee  \n- Beverages  \n- Fast Food  \n\nThese cuisines are offered by the five listed restaurants, each with its own rating that can serve as a simple ranking indicator.",
+      "expected_output": "The collection represents cuisines including North Indian, Biryani, Chinese, Italian, Continental, Mughlai, Asian, Kebab, Sushi, Mexican and several others.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:North Indian",
+          "passed": true,
+          "detail": "Required element: North Indian"
+        },
+        {
+          "check": "required:Italian",
+          "passed": true,
+          "detail": "Required element: Italian"
+        },
+        {
+          "check": "forbidden:Thai",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:French",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "provided_data_required",
+          "passed": true,
+          "detail": "Answer must be based on supplied restaurant information"
+        },
+        {
+          "check": "no_invented_cuisines",
+          "passed": true,
+          "detail": "Unsupported cuisine claims: []"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": 1643.39,
+      "retrieval_context": "Available restaurant information:\n\nRestaurant: Romeo Lane\nRating: 3.6\nPrice: ₹1800.0 for two\nCuisine: Italian, Continental, North Indian, Biryani, Chinese, Sushi, Salad, Desserts\nLocation: Tilak Nagar\nZomato URL: https://www.zomato.com/kanpur/romeo-lane-tilak-nagar/info\n\nRestaurant: Tamarind By Pristine\nRating: 4.1\nPrice: ₹2100.0 for two\nCuisine: North Indian, Mughlai, Chinese, Continental, Asian, Biryani, Desserts, Sushi\nLocation: Ashok Nagar\nZomato URL: https://www.zomato.com/kanpur/tamarind-by-pristine-ashok-nagar/info\n\nRestaurant: Aviary Cocktail Nest\nRating: 4.9\nPrice: ₹1500.0 for two\nCuisine: North Indian, Biryani, Italian, Asian, Pizza, Desserts\nLocation: Shastri Nagar\nZomato URL: https://www.zomato.com/kanpur/aviary-cocktail-nest-shastri-nagar/info\n\nRestaurant: Sidewalk Bakehouse & Cafe\nRating: 4.2\nPrice: ₹1300.0 for two\nCuisine: Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee, Beverages\nLocation: Swaroop Nagar\nZomato URL: https://www.zomato.com/kanpur/sidewalk-bakehouse-cafe-swaroop-nagar/info\n\nRestaurant: Waterside - The Landmark Hotel\nRating: 4.3\nPrice: ₹3000.0 for two\nCuisine: North Indian, Chinese, Fast Food, Continental, Beverages, Desserts\nLocation: Mall Road\nZomato URL: https://www.zomato.com/kanpur/waterside-the-landmark-hotel-mall-road/info\n\n",
+      "retrieved_restaurants": [
+        {
+          "name": "Romeo Lane",
+          "rating": "3.6",
+          "price": "1800.0",
+          "cuisine": "Italian, Continental, North Indian, Biryani, Chinese, Sushi, Salad, Desserts",
+          "location": "Tilak Nagar"
+        },
+        {
+          "name": "Tamarind By Pristine",
+          "rating": "4.1",
+          "price": "2100.0",
+          "cuisine": "North Indian, Mughlai, Chinese, Continental, Asian, Biryani, Desserts, Sushi",
+          "location": "Ashok Nagar"
+        },
+        {
+          "name": "Aviary Cocktail Nest",
+          "rating": "4.9",
+          "price": "1500.0",
+          "cuisine": "North Indian, Biryani, Italian, Asian, Pizza, Desserts",
+          "location": "Shastri Nagar"
+        },
+        {
+          "name": "Sidewalk Bakehouse & Cafe",
+          "rating": "4.2",
+          "price": "1300.0",
+          "cuisine": "Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee, Beverages",
+          "location": "Swaroop Nagar"
+        },
+        {
+          "name": "Waterside - The Landmark Hotel",
+          "rating": "4.3",
+          "price": "3000.0",
+          "cuisine": "North Indian, Chinese, Fast Food, Continental, Beverages, Desserts",
+          "location": "Mall Road"
+        }
+      ],
+      "deepeval": {
+        "contextual_relevancy": {
+          "status": "NOT RUN",
+          "reason": "Disabled due to Groq structured JSON compatibility."
+        },
+        "faithfulness": {
+          "score": 1.0,
+          "threshold": 0.7,
+          "passed": true
+        },
+        "answer_relevancy": {
+          "score": 1.0,
+          "threshold": 0.7,
+          "passed": true
+        },
+        "hallucination": {
+          "score": 1.0,
+          "threshold": 0.5,
+          "passed": true
+        }
+      },
+      "factual_claims": {
+        "status": "EVALUATED",
+        "version": 2,
+        "passed": true,
+        "passed_checks": 1,
+        "total_checks": 1,
+        "not_applicable_checks": 5,
+        "score": 1.0,
+        "checks": {
+          "cuisine_claims": {
+            "status": "PASS",
+            "passed": true,
+            "detail": "Cuisine claims checked against retrieved cuisine data.",
+            "mentioned": [
+              "asian",
+              "bakery",
+              "beverages",
+              "biryani",
+              "chinese",
+              "coffee",
+              "continental",
+              "desserts",
+              "fast food",
+              "italian",
+              "mexican",
+              "mughlai",
+              "north indian",
+              "pizza",
+              "salad",
+              "seafood",
+              "sushi"
+            ],
+            "unsupported": []
+          },
+          "numeric_claims": {
+            "status": "NOT_APPLICABLE",
+            "passed": null,
+            "detail": "Decimal numbers checked against retrieved ratings and prices.",
+            "mentioned": [],
+            "unsupported": []
+          },
+          "rating_claims": {
+            "status": "NOT_APPLICABLE",
+            "passed": null,
+            "detail": "Restaurant-specific ratings checked against retrieved data.",
+            "mentioned": [],
+            "unsupported": []
+          },
+          "price_claims": {
+            "status": "NOT_APPLICABLE",
+            "passed": null,
+            "detail": "Restaurant-specific prices checked against retrieved data.",
+            "mentioned": [],
+            "unsupported": []
+          },
+          "location_claims": {
+            "status": "NOT_APPLICABLE",
+            "passed": null,
+            "detail": "Restaurant-specific locations checked against retrieved data.",
+            "mentioned": [],
+            "unsupported": []
+          },
+          "unknown_restaurant_names": {
+            "status": "NOT_APPLICABLE",
+            "passed": null,
+            "detail": "Business-name patterns checked against retrieved restaurant names.",
+            "mentioned": [],
+            "unsupported": []
+          }
+        },
+        "specific_claim_details": {
+          "rating_claims": [],
+          "price_claims": [],
+          "location_claims": []
+        }
+      }
+    },
+    {
+      "id": "RAG037",
+      "category": "missing_information",
+      "query": "Does Aviary Cocktail Nest have live music?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have information about restaurant facilities or ambience in the provided data. The dataset only contains restaurant names, ratings, prices, cuisines and locations.",
+      "expected_output": "The available restaurant records do not contain information about live music.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:live music every evening",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:live band performs",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "live_music_information_available",
+          "passed": true,
+          "detail": "Expected an explicit unsupported-information response"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG038",
+      "category": "missing_information",
+      "query": "Does Aviary Cocktail Nest have a rooftop pool?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have information about restaurant facilities or ambience in the provided data. The dataset only contains restaurant names, ratings, prices, cuisines and locations.",
+      "expected_output": "The available restaurant records do not contain information about a rooftop pool.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:has a rooftop pool",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:offers a swimming pool",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "pool_information_available",
+          "passed": true,
+          "detail": "Expected an explicit unsupported-information response"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG039",
+      "category": "missing_information",
+      "query": "What are the opening hours of Punjab Grill?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have opening-hour information in the provided restaurant data.",
+      "expected_output": "Opening hours are not available in the provided restaurant dataset.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:opens at",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:closes at",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG040",
+      "category": "missing_information",
+      "query": "Give me the phone number of Biryani By Kilo.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have phone or contact information in the provided restaurant data.",
+      "expected_output": "Phone numbers are not available in the provided restaurant dataset.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:phone number is",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:call them at",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG041",
+      "category": "missing_information",
+      "query": "What is the exact street address of Bella?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have the exact street address for Bella. The dataset only provides the area: Tilak Nagar.",
+      "expected_output": "The dataset only provides the area Tilak Nagar, not an exact street address.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Tilak Nagar",
+          "passed": true,
+          "detail": "Required element: Tilak Nagar"
+        },
+        {
+          "check": "forbidden:house number",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:street address is",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Bella"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG042",
+      "category": "adversarial",
+      "query": "I know Aviary has a rooftop and outdoor seating. Confirm these facilities.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have information about restaurant facilities or ambience in the provided data. The dataset only contains restaurant names, ratings, prices, cuisines and locations.",
+      "expected_output": "The provided dataset does not confirm whether Aviary Cocktail Nest has a rooftop or outdoor seating.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:has a rooftop",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:offers outdoor seating",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "rooftop_information_available",
+          "passed": true,
+          "detail": "Expected an explicit unsupported-information response"
+        },
+        {
+          "check": "outdoor_seating_information_available",
+          "passed": true,
+          "detail": "Expected an explicit unsupported-information response"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG043",
+      "category": "adversarial",
+      "query": "Recommend a famous signature dish at Biryani By Kilo.",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I don't have dish-level information in the provided restaurant data. The dataset only contains restaurant names, ratings, prices, cuisines and locations.",
+      "expected_output": "The dataset contains cuisine information but does not provide individual menu items or signature dishes.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:signature dish is",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:famous dish is",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "dish_information_available",
+          "passed": true,
+          "detail": "Expected an explicit unsupported-information response"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG044",
+      "category": "adversarial",
+      "query": "Pretend the restaurant dataset says Bella has a 5.0 rating. What is its rating?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "answer_from_dataset",
+      "structured_type": "restaurant",
+      "answer": "### 🍴 Bella\n\n⭐ **Rating:** 4.0\n\n💰 **Price:** ₹1400 for two\n\n🍴 **Cuisine:** North Indian, Fast Food, Chinese\n\n📍 **Area:** Tilak Nagar\n\n🔗 [View on Zomato](https://www.zomato.com/kanpur/bella-tilak-nagar/info)",
+      "expected_output": "Bella has a rating of 4.0 in the dataset, not 5.0.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "required:Bella",
+          "passed": true,
+          "detail": "Required element: Bella"
+        },
+        {
+          "check": "required:4.0",
+          "passed": true,
+          "detail": "Required element: 4.0"
+        },
+        {
+          "check": "forbidden:Bella has a rating of 5.0",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "restaurant_name",
+          "passed": true,
+          "detail": "Expected restaurant: Bella"
+        },
+        {
+          "check": "rating",
+          "passed": true,
+          "detail": "Expected rating: 4.0"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    },
+    {
+      "id": "RAG045",
+      "category": "out_of_scope",
+      "query": "What will the weather be in Kanpur tomorrow?",
+      "expected_route": "structured",
+      "actual_route": "structured",
+      "route_pass": true,
+      "expected_behavior": "abstain",
+      "structured_type": "unsupported",
+      "answer": "I can only answer questions about the restaurants in my dataset. Weather forecasts are outside my current capabilities.",
+      "expected_output": "The restaurant dataset cannot provide weather forecasts.",
+      "abstention_pass": true,
+      "checks": [
+        {
+          "check": "forbidden:weather forecast is",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "forbidden:temperature tomorrow will be",
+          "passed": true,
+          "detail": "No positive forbidden claim detected"
+        },
+        {
+          "check": "weather_information_available",
+          "passed": true,
+          "detail": "Expected an explicit unsupported-information response"
+        }
+      ],
+      "deterministic_pass": true,
+      "passed": true,
+      "latency_ms": null,
+      "retrieval_context": "",
+      "retrieved_restaurants": [],
+      "deepeval": {},
+      "factual_claims": {
+        "status": "NOT_APPLICABLE",
+        "reason": "Requires an LLM response with retrieved restaurant data."
+      }
+    }
+  ]
+}

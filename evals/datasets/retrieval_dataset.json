@@ -1,0 +1,204 @@
+[
+    {
+        "query": "Which restaurants serve Biryani?",
+        "category": "cuisine",
+        "expected": [
+            "Amritsari Haveli",
+            "Aviary Cocktail Nest",
+            "Romeo Lane",
+            "Biryani By Kilo",
+            "Tamarind By Pristine",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Which restaurants serve Italian cuisine?",
+        "category": "cuisine",
+        "expected": [
+            "Sidewalk Bakehouse & Cafe",
+            "Aviary Cocktail Nest",
+            "Romeo Lane"
+        ]
+    },
+    {
+        "query": "Find restaurants serving Mughlai food",
+        "category": "cuisine",
+        "expected": [
+            "Amritsari Haveli",
+            "Tamarind By Pristine",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Which restaurants serve Chinese cuisine?",
+        "category": "cuisine",
+        "expected": [
+            "Amritsari Haveli",
+            "Molecule Air Bar and Kitchen",
+            "Romeo Lane",
+            "Bella",
+            "Waterside - The Landmark Hotel",
+            "Tamarind By Pristine"
+        ]
+    },
+    {
+        "query": "Find North Indian restaurants",
+        "category": "cuisine",
+        "expected": [
+            "Amritsari Haveli",
+            "Molecule Air Bar and Kitchen",
+            "Aviary Cocktail Nest",
+            "Romeo Lane",
+            "Bella",
+            "Waterside - The Landmark Hotel",
+            "Biryani By Kilo",
+            "Tamarind By Pristine",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Which restaurants offer Continental food?",
+        "category": "cuisine",
+        "expected": [
+            "Amritsari Haveli",
+            "Molecule Air Bar and Kitchen",
+            "Sidewalk Bakehouse & Cafe",
+            "Romeo Lane",
+            "Waterside - The Landmark Hotel",
+            "Tamarind By Pristine"
+        ]
+    },
+    {
+        "query": "Find restaurants serving Kebab",
+        "category": "cuisine",
+        "expected": [
+            "Biryani By Kilo",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Find restaurants in Mall Road",
+        "category": "location",
+        "expected": [
+            "Molecule Air Bar and Kitchen",
+            "Waterside - The Landmark Hotel",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Which restaurants are in Tilak Nagar?",
+        "category": "location",
+        "expected": [
+            "Romeo Lane",
+            "Bella"
+        ]
+    },
+    {
+        "query": "Find restaurants in Swaroop Nagar",
+        "category": "location",
+        "expected": [
+            "Sidewalk Bakehouse & Cafe"
+        ]
+    },
+    {
+        "query": "Which restaurants are in Fazalganj?",
+        "category": "location",
+        "expected": [
+            "Biryani By Kilo"
+        ]
+    },
+    {
+        "query": "Find restaurants in Shastri Nagar",
+        "category": "location",
+        "expected": [
+            "Aviary Cocktail Nest"
+        ]
+    },
+    {
+        "query": "Which restaurants are in Ashok Nagar?",
+        "category": "location",
+        "expected": [
+            "Tamarind By Pristine"
+        ]
+    },
+    {
+        "query": "Find restaurants in Lajpat Nagar",
+        "category": "location",
+        "expected": [
+            "Amritsari Haveli"
+        ]
+    },
+    {
+        "query": "Find restaurants below Rs. 1500",
+        "category": "price",
+        "expected": [
+            "Biryani By Kilo",
+            "Sidewalk Bakehouse & Cafe",
+            "Bella"
+        ]
+    },
+    {
+        "query": "Which restaurants cost less than Rs. 2000 for two?",
+        "category": "price",
+        "expected": [
+            "Biryani By Kilo",
+            "Sidewalk Bakehouse & Cafe",
+            "Bella",
+            "Aviary Cocktail Nest",
+            "Amritsari Haveli",
+            "Romeo Lane"
+        ]
+    },
+    {
+        "query": "Find restaurants rated above 4.5",
+        "category": "rating",
+        "expected": [
+            "Aviary Cocktail Nest"
+        ]
+    },
+    {
+        "query": "Which restaurants have a rating above 4.0?",
+        "category": "rating",
+        "expected": [
+            "Molecule Air Bar and Kitchen",
+            "Sidewalk Bakehouse & Cafe",
+            "Aviary Cocktail Nest",
+            "Waterside - The Landmark Hotel",
+            "Biryani By Kilo",
+            "Tamarind By Pristine",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Which are the top 3 highest-rated restaurants?",
+        "category": "ranking",
+        "expected": [
+            "Aviary Cocktail Nest",
+            "Biryani By Kilo",
+            "Punjab Grill"
+        ],
+        "expected_order": [
+            "Aviary Cocktail Nest",
+            "Biryani By Kilo",
+            "Punjab Grill"
+        ]
+    },
+    {
+        "query": "Show the 5 highest-rated restaurants",
+        "category": "ranking",
+        "expected": [
+            "Aviary Cocktail Nest",
+            "Biryani By Kilo",
+            "Punjab Grill",
+            "Molecule Air Bar and Kitchen",
+            "Waterside - The Landmark Hotel"
+        ],
+        "expected_order": [
+            "Aviary Cocktail Nest",
+            "Biryani By Kilo",
+            "Punjab Grill",
+            "Molecule Air Bar and Kitchen",
+            "Waterside - The Landmark Hotel"
+        ]
+    }
+]

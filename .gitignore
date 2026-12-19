@@ -8,3 +8,22 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .vscode/
+
+# Local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.vscode/
+
+# Local backups and experimental archives
+archive/
+*_backup.*
+*_before_*.py
+*_before_*.csv
+*_damaged_backup.py

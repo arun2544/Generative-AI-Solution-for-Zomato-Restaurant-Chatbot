@@ -1,0 +1,1493 @@
+{
+    "dataset": "C:\\Users\\91902\\Downloads\\zomato-rag-chatbot\\evals\\datasets\\retrieval_dataset.json",
+    "total_dataset_cases": 20,
+    "evaluated_cases": 14,
+    "excluded_structured_cases": [
+        {
+            "query": "Find restaurants below Rs. 1500",
+            "category": "price"
+        },
+        {
+            "query": "Which restaurants cost less than Rs. 2000 for two?",
+            "category": "price"
+        },
+        {
+            "query": "Find restaurants rated above 4.5",
+            "category": "rating"
+        },
+        {
+            "query": "Which restaurants have a rating above 4.0?",
+            "category": "rating"
+        },
+        {
+            "query": "Which are the top 3 highest-rated restaurants?",
+            "category": "ranking"
+        },
+        {
+            "query": "Show the 5 highest-rated restaurants",
+            "category": "ranking"
+        }
+    ],
+    "top_k": 5,
+    "candidate_k": 10,
+    "methods": [
+        "FAISS Exact",
+        "FAISS HNSW",
+        "BM25",
+        "RRF Hybrid",
+        "CrossEncoder"
+    ],
+    "overall_metrics": {
+        "FAISS Exact": {
+            "precision_at_5": 0.4714285714285715,
+            "recall_at_5": 0.8531746031746031,
+            "mrr_at_5": 0.9464285714285714,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 0.8806815265685036
+        },
+        "FAISS HNSW": {
+            "precision_at_5": 0.4714285714285715,
+            "recall_at_5": 0.8531746031746031,
+            "mrr_at_5": 0.9464285714285714,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 0.8806815265685036
+        },
+        "BM25": {
+            "precision_at_5": 0.5285714285714286,
+            "recall_at_5": 0.9206349206349207,
+            "mrr_at_5": 0.9523809523809524,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 0.9574501598081965
+        },
+        "RRF Hybrid": {
+            "precision_at_5": 0.5285714285714286,
+            "recall_at_5": 0.9206349206349207,
+            "mrr_at_5": 0.9642857142857143,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 0.9606220285294622
+        },
+        "CrossEncoder": {
+            "precision_at_5": 0.5428571428571428,
+            "recall_at_5": 0.9325396825396826,
+            "mrr_at_5": 1.0,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 1.0
+        }
+    },
+    "category_metrics": {
+        "cuisine": {
+            "FAISS Exact": {
+                "precision_at_5": 0.6571428571428573,
+                "recall_at_5": 0.7063492063492064,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.8637052784035717
+            },
+            "FAISS HNSW": {
+                "precision_at_5": 0.6571428571428573,
+                "recall_at_5": 0.7063492063492064,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.8637052784035717
+            },
+            "BM25": {
+                "precision_at_5": 0.7714285714285715,
+                "recall_at_5": 0.8412698412698413,
+                "mrr_at_5": 0.9047619047619048,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.914900319616393
+            },
+            "RRF Hybrid": {
+                "precision_at_5": 0.7714285714285715,
+                "recall_at_5": 0.8412698412698413,
+                "mrr_at_5": 0.9285714285714286,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.9212440570589243
+            },
+            "CrossEncoder": {
+                "precision_at_5": 0.7999999999999999,
+                "recall_at_5": 0.865079365079365,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            }
+        },
+        "location": {
+            "FAISS Exact": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 0.8928571428571429,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.8976577747334357
+            },
+            "FAISS HNSW": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 0.8928571428571429,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.8976577747334357
+            },
+            "BM25": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            },
+            "RRF Hybrid": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            },
+            "CrossEncoder": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            }
+        }
+    },
+    "query_results": [
+        {
+            "query": "Which restaurants serve Biryani?",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Aviary Cocktail Nest",
+                "Romeo Lane",
+                "Biryani By Kilo",
+                "Tamarind By Pristine",
+                "Punjab Grill"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Aviary Cocktail Nest",
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.028605999999854248
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Aviary Cocktail Nest",
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.02235379999910947
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.0009449999997741543
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Punjab Grill",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.023269999997864943
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.13960469999801717
+                }
+            }
+        },
+        {
+            "query": "Which restaurants serve Italian cuisine?",
+            "category": "cuisine",
+            "expected": [
+                "Sidewalk Bakehouse & Cafe",
+                "Aviary Cocktail Nest",
+                "Romeo Lane"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7039180890341347
+                    },
+                    "latency_seconds": 0.02254489999904763
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7039180890341347
+                    },
+                    "latency_seconds": 0.020082999999431195
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Punjab Grill"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00026000000070780516
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.9060254355346823
+                    },
+                    "latency_seconds": 0.02042069999879459
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.13915289999931701
+                }
+            }
+        },
+        {
+            "query": "Find restaurants serving Mughlai food",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Tamarind By Pristine",
+                "Punjab Grill"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Punjab Grill",
+                        "Bella",
+                        "Romeo Lane",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7653606369886217
+                    },
+                    "latency_seconds": 0.020956100001058076
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Punjab Grill",
+                        "Bella",
+                        "Romeo Lane",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7653606369886217
+                    },
+                    "latency_seconds": 0.021336200003133854
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 0.3333333333333333,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.6182885020492784
+                    },
+                    "latency_seconds": 0.000258100000792183
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Punjab Grill",
+                        "Waterside - The Landmark Hotel",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 0.5,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7122630665145961
+                    },
+                    "latency_seconds": 0.020584300000336953
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Punjab Grill",
+                        "Tamarind By Pristine",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.13430890000017826
+                }
+            }
+        },
+        {
+            "query": "Which restaurants serve Chinese cuisine?",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Molecule Air Bar and Kitchen",
+                "Romeo Lane",
+                "Bella",
+                "Waterside - The Landmark Hotel",
+                "Tamarind By Pristine"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Amritsari Haveli",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8687949224876582
+                    },
+                    "latency_seconds": 0.020661500002461253
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Amritsari Haveli",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8687949224876582
+                    },
+                    "latency_seconds": 0.021808599998621503
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Molecule Air Bar and Kitchen",
+                        "Romeo Lane",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.0003974999999627471
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel",
+                        "Romeo Lane",
+                        "Molecule Air Bar and Kitchen"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.019418200001382502
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Molecule Air Bar and Kitchen",
+                        "Waterside - The Landmark Hotel",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.13229140000112238
+                }
+            }
+        },
+        {
+            "query": "Find North Indian restaurants",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Molecule Air Bar and Kitchen",
+                "Aviary Cocktail Nest",
+                "Romeo Lane",
+                "Bella",
+                "Waterside - The Landmark Hotel",
+                "Biryani By Kilo",
+                "Tamarind By Pristine",
+                "Punjab Grill"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.4444444444444444,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8539316501572937
+                    },
+                    "latency_seconds": 0.020102799997403054
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.4444444444444444,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8539316501572937
+                    },
+                    "latency_seconds": 0.020003499997983454
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Bella",
+                        "Punjab Grill",
+                        "Molecule Air Bar and Kitchen",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.5555555555555556,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00024729999859118834
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Molecule Air Bar and Kitchen",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.5555555555555556,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.019442400000116322
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Aviary Cocktail Nest",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.5555555555555556,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.1264463000006799
+                }
+            }
+        },
+        {
+            "query": "Which restaurants offer Continental food?",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Molecule Air Bar and Kitchen",
+                "Sidewalk Bakehouse & Cafe",
+                "Romeo Lane",
+                "Waterside - The Landmark Hotel",
+                "Tamarind By Pristine"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Waterside - The Landmark Hotel",
+                        "Molecule Air Bar and Kitchen",
+                        "Bella",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8539316501572937
+                    },
+                    "latency_seconds": 0.023897899998701178
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Waterside - The Landmark Hotel",
+                        "Molecule Air Bar and Kitchen",
+                        "Bella",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8539316501572937
+                    },
+                    "latency_seconds": 0.020888700000796234
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Bella",
+                        "Molecule Air Bar and Kitchen",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7860137352654724
+                    },
+                    "latency_seconds": 0.00026359999901615083
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Molecule Air Bar and Kitchen",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.830419897363192
+                    },
+                    "latency_seconds": 0.022279200002230937
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Molecule Air Bar and Kitchen",
+                        "Romeo Lane",
+                        "Waterside - The Landmark Hotel",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.13612260000081733
+                }
+            }
+        },
+        {
+            "query": "Find restaurants serving Kebab",
+            "category": "cuisine",
+            "expected": [
+                "Biryani By Kilo",
+                "Punjab Grill"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo",
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.022267899999860674
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo",
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.020728800001961645
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00026839999918593094
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo",
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.022599500000069384
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo",
+                        "Romeo Lane",
+                        "Tamarind By Pristine",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.1385679999984859
+                }
+            }
+        },
+        {
+            "query": "Find restaurants in Mall Road",
+            "category": "location",
+            "expected": [
+                "Molecule Air Bar and Kitchen",
+                "Waterside - The Landmark Hotel",
+                "Punjab Grill"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Molecule Air Bar and Kitchen",
+                        "Punjab Grill"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8529278650606567
+                    },
+                    "latency_seconds": 0.021520199999940814
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Molecule Air Bar and Kitchen",
+                        "Punjab Grill"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.8529278650606567
+                    },
+                    "latency_seconds": 0.021157600000151433
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Molecule Air Bar and Kitchen",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.0003866000006382819
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Punjab Grill",
+                        "Molecule Air Bar and Kitchen",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.02282510000077309
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Punjab Grill",
+                        "Molecule Air Bar and Kitchen",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.13781099999687285
+                }
+            }
+        },
+        {
+            "query": "Which restaurants are in Tilak Nagar?",
+            "category": "location",
+            "expected": [
+                "Romeo Lane",
+                "Bella"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Bella",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.02190129999871715
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Bella",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.021655100001225946
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.0003065000018978026
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.02110729999913019
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.14689480000015465
+                }
+            }
+        },
+        {
+            "query": "Find restaurants in Swaroop Nagar",
+            "category": "location",
+            "expected": [
+                "Sidewalk Bakehouse & Cafe"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.021193199998378986
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Bella",
+                        "Waterside - The Landmark Hotel",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.020890399999188958
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00021879999985685572
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.020100000001548324
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.142355600000883
+                }
+            }
+        },
+        {
+            "query": "Which restaurants are in Fazalganj?",
+            "category": "location",
+            "expected": [
+                "Biryani By Kilo"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.021323400000255788
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.020827399999689078
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Biryani By Kilo"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00027119999867863953
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.022336000001814682
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.1431551000023319
+                }
+            }
+        },
+        {
+            "query": "Find restaurants in Shastri Nagar",
+            "category": "location",
+            "expected": [
+                "Aviary Cocktail Nest"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.023019599997496698
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.020885599999019178
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00030500000138999894
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.020184899996820604
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.1799618000004557
+                }
+            }
+        },
+        {
+            "query": "Which restaurants are in Ashok Nagar?",
+            "category": "location",
+            "expected": [
+                "Tamarind By Pristine"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Romeo Lane",
+                        "Tamarind By Pristine",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 0.25,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.43067655807339306
+                    },
+                    "latency_seconds": 0.028739400000631576
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Romeo Lane",
+                        "Tamarind By Pristine",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 0.25,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.43067655807339306
+                    },
+                    "latency_seconds": 0.027428299999883166
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Tamarind By Pristine",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.00033409999741706997
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Tamarind By Pristine",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.02415810000093188
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Tamarind By Pristine",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.1593284999980824
+                }
+            }
+        },
+        {
+            "query": "Find restaurants in Lajpat Nagar",
+            "category": "location",
+            "expected": [
+                "Amritsari Haveli"
+            ],
+            "methods": {
+                "FAISS Exact": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.0274226000001363
+                },
+                "FAISS HNSW": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.033910399997694185
+                },
+                "BM25": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.0002796000007947441
+                },
+                "RRF Hybrid": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Aviary Cocktail Nest",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.03307820000190986
+                },
+                "CrossEncoder": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    },
+                    "latency_seconds": 0.19717030000174418
+                }
+            }
+        }
+    ]
+}

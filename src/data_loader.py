@@ -1,15 +1,18 @@
+
 import pandas as pd
 import re
 from pathlib import Path
-from urllib.parse import urlparse
 
 
 def clean_number(value):
     """
-    Convert values such as:
-    4.5 -> 4.5
-    ₹2,000 -> 2000
-    2,000 -> 2000
+    Convert values into numeric values.
+
+    Examples:
+    4.5             -> 4.5
+    ₹2,000          -> 2000.0
+    2,000           -> 2000.0
+    Missing value   -> None
     """
 
     if pd.isna(value):
@@ -17,32 +20,28 @@ def clean_number(value):
 
     value = str(value)
 
-    value = re.sub(r"[₹,\s]", "", value)
+    # Keep only digits and decimal points
+    value = re.sub(r"[^\d.]", "", value)
 
-    match = re.search(r"\d+(\.\d+)?", value)
-
-    if match:
-        return float(match.group())
-
-    return None
+    try:
+        return float(value) if value else None
+    except ValueError:
+        return None
 
 
-def extract_area(url, restaurant_name):
+def extract_area(url, restaurant_name=None):
     """
-    Extract the locality/area from the Zomato URL.
+    Extract locality only when it is identifiable
+    from the restaurant URL.
 
-    Example:
-    /kanpur/amritsari-haveli-lajpat-nagar/info
-
-    -> Lajpat Nagar
+    Never invent a locality for missing URLs.
     """
 
-    if not isinstance(url, str):
-        return "Kanpur"
+    if pd.isna(url) or not isinstance(url, str):
+        return "Not available"
 
     url_lower = url.lower()
 
-    # Known localities from the current dataset
     area_map = {
         "lajpat-nagar": "Lajpat Nagar",
         "mall-road": "Mall Road",
@@ -54,11 +53,10 @@ def extract_area(url, restaurant_name):
     }
 
     for key, area in area_map.items():
-
         if key in url_lower:
             return area
 
-    return "Kanpur"
+    return "Not available"
 
 
 def load_and_preprocess_data(csv_path):
@@ -66,89 +64,99 @@ def load_and_preprocess_data(csv_path):
     csv_path = Path(csv_path)
 
     if not csv_path.exists():
-
         raise FileNotFoundError(
             f"CSV file not found at: {csv_path}"
         )
 
     df = pd.read_csv(csv_path)
 
-    # -----------------------------------------------------
     # Standardize column names
-    # -----------------------------------------------------
-
     df.columns = [
         str(col).strip()
         for col in df.columns
     ]
 
-    # -----------------------------------------------------
-    # Numeric rating
-    # -----------------------------------------------------
+    required_columns = [
+        "links",
+        "names",
+        "ratings",
+        "price for one",
+        "cuisine",
+        "images",
+    ]
 
+    missing_columns = [
+        col for col in required_columns
+        if col not in df.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing CSV columns: {missing_columns}"
+        )
+
+    # Clean text columns
+    for col in ["names", "cuisine", "links", "images"]:
+        df[col] = (
+            df[col]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+        )
+
+    df["names"] = df["names"].replace("", "Unknown")
+    df["cuisine"] = df["cuisine"].replace("", "Unknown")
+
+    # Convert ratings into numeric values
     df["rating_value"] = df["ratings"].apply(
         clean_number
     )
 
-    # -----------------------------------------------------
-    # Numeric price
-    # -----------------------------------------------------
-
+    # Convert prices into numeric values.
+    # These values represent prices for two.
     df["price_value"] = df["price for one"].apply(
         clean_number
     )
 
-    # -----------------------------------------------------
-    # Area / locality
-    # -----------------------------------------------------
-
-    df["location"] = df.apply(
-        lambda row: extract_area(
-            row["links"],
-            row["names"]
-        ),
-        axis=1
+    # Extract locality from available Zomato URLs
+    df["location"] = df["links"].apply(
+        extract_area
     )
 
-    # -----------------------------------------------------
-    # Clean text columns
-    # -----------------------------------------------------
+    # Create text used for embedding generation
+    def create_search_text(row):
 
-    df["names"] = (
-        df["names"]
-        .fillna("Unknown")
-        .astype(str)
-        .str.strip()
-    )
+        rating = (
+            row["rating_value"]
+            if pd.notna(row["rating_value"])
+            else "Not available"
+        )
 
-    df["cuisine"] = (
-        df["cuisine"]
-        .fillna("Unknown")
-        .astype(str)
-        .str.strip()
-    )
+        price = (
+            row["price_value"]
+            if pd.notna(row["price_value"])
+            else "Not available"
+        )
 
-    df["links"] = (
-        df["links"]
-        .fillna("")
-        .astype(str)
-        .str.strip()
-    )
-
-    # -----------------------------------------------------
-    # Search text
-    # -----------------------------------------------------
-
-    df["search_text"] = df.apply(
-        lambda row: (
+        return (
             f"Restaurant: {row['names']}. "
             f"Cuisine: {row['cuisine']}. "
-            f"Rating: {row['rating_value']}. "
-            f"Price: {row['price_value']} rupees for two. "
+            f"Rating: {rating}. "
+            f"Price: {price} rupees for two. "
             f"Location: {row['location']}. "
             f"Kanpur restaurant."
-        ),
+        )
+
+    df["search_text"] = df.apply(
+        create_search_text,
         axis=1
     )
+
+    print("\nData preprocessing completed.")
+    print("Total records:", len(df))
+    print("Available locations:",
+          (df["location"] != "Not available").sum())
+    print("Missing locations:",
+          (df["location"] == "Not available").sum())
 
     return df

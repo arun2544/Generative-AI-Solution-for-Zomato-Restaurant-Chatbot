@@ -1,0 +1,716 @@
+{
+    "dataset": "C:\\Users\\91902\\Downloads\\zomato-rag-chatbot\\evals\\datasets\\retrieval_dataset.json",
+    "evaluated_cases": 14,
+    "top_k": 5,
+    "candidate_k": 10,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "methods": [
+        "RRF Before Reranking",
+        "CrossEncoder After Reranking"
+    ],
+    "overall_metrics": {
+        "RRF Before Reranking": {
+            "precision_at_5": 0.5285714285714286,
+            "recall_at_5": 0.9206349206349207,
+            "mrr_at_5": 0.9642857142857143,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 0.9606220285294622
+        },
+        "CrossEncoder After Reranking": {
+            "precision_at_5": 0.5428571428571428,
+            "recall_at_5": 0.9325396825396826,
+            "mrr_at_5": 1.0,
+            "hit_at_5": 1.0,
+            "ndcg_at_5": 1.0
+        }
+    },
+    "category_metrics": {
+        "cuisine": {
+            "RRF Before Reranking": {
+                "precision_at_5": 0.7714285714285715,
+                "recall_at_5": 0.8412698412698413,
+                "mrr_at_5": 0.9285714285714286,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 0.9212440570589243
+            },
+            "CrossEncoder After Reranking": {
+                "precision_at_5": 0.7999999999999999,
+                "recall_at_5": 0.865079365079365,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            }
+        },
+        "location": {
+            "RRF Before Reranking": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            },
+            "CrossEncoder After Reranking": {
+                "precision_at_5": 0.2857142857142857,
+                "recall_at_5": 1.0,
+                "mrr_at_5": 1.0,
+                "hit_at_5": 1.0,
+                "ndcg_at_5": 1.0
+            }
+        }
+    },
+    "latency": {
+        "average_seconds": 0.16205672857176978,
+        "average_milliseconds": 162.05672857176978,
+        "total_seconds": 2.268794200004777
+    },
+    "ranking_changed_queries": 13,
+    "query_results": [
+        {
+            "query": "Which restaurants serve Biryani?",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Aviary Cocktail Nest",
+                "Romeo Lane",
+                "Biryani By Kilo",
+                "Tamarind By Pristine",
+                "Punjab Grill"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Punjab Grill",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.16429389999757404,
+            "ranking_changed": true
+        },
+        {
+            "query": "Which restaurants serve Italian cuisine?",
+            "category": "cuisine",
+            "expected": [
+                "Sidewalk Bakehouse & Cafe",
+                "Aviary Cocktail Nest",
+                "Romeo Lane"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.9060254355346823
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.15319100000124308,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find restaurants serving Mughlai food",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Tamarind By Pristine",
+                "Punjab Grill"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Punjab Grill",
+                        "Waterside - The Landmark Hotel",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 0.5,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.7122630665145961
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Punjab Grill",
+                        "Tamarind By Pristine",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.16320970000015222,
+            "ranking_changed": true
+        },
+        {
+            "query": "Which restaurants serve Chinese cuisine?",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Molecule Air Bar and Kitchen",
+                "Romeo Lane",
+                "Bella",
+                "Waterside - The Landmark Hotel",
+                "Tamarind By Pristine"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Waterside - The Landmark Hotel",
+                        "Romeo Lane",
+                        "Molecule Air Bar and Kitchen"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Molecule Air Bar and Kitchen",
+                        "Waterside - The Landmark Hotel",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.1561210999971081,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find North Indian restaurants",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Molecule Air Bar and Kitchen",
+                "Aviary Cocktail Nest",
+                "Romeo Lane",
+                "Bella",
+                "Waterside - The Landmark Hotel",
+                "Biryani By Kilo",
+                "Tamarind By Pristine",
+                "Punjab Grill"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Molecule Air Bar and Kitchen",
+                        "Waterside - The Landmark Hotel"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.5555555555555556,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Aviary Cocktail Nest",
+                        "Tamarind By Pristine"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.5555555555555556,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.1765506000010646,
+            "ranking_changed": true
+        },
+        {
+            "query": "Which restaurants offer Continental food?",
+            "category": "cuisine",
+            "expected": [
+                "Amritsari Haveli",
+                "Molecule Air Bar and Kitchen",
+                "Sidewalk Bakehouse & Cafe",
+                "Romeo Lane",
+                "Waterside - The Landmark Hotel",
+                "Tamarind By Pristine"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Molecule Air Bar and Kitchen",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.8,
+                        "recall_at_5": 0.6666666666666666,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 0.830419897363192
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Molecule Air Bar and Kitchen",
+                        "Romeo Lane",
+                        "Waterside - The Landmark Hotel",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 1.0,
+                        "recall_at_5": 0.8333333333333334,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.17987379999976838,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find restaurants serving Kebab",
+            "category": "cuisine",
+            "expected": [
+                "Biryani By Kilo",
+                "Punjab Grill"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo",
+                        "Waterside - The Landmark Hotel",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Punjab Grill",
+                        "Biryani By Kilo",
+                        "Romeo Lane",
+                        "Tamarind By Pristine",
+                        "Amritsari Haveli"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.18190270000195596,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find restaurants in Mall Road",
+            "category": "location",
+            "expected": [
+                "Molecule Air Bar and Kitchen",
+                "Waterside - The Landmark Hotel",
+                "Punjab Grill"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Punjab Grill",
+                        "Molecule Air Bar and Kitchen",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Waterside - The Landmark Hotel",
+                        "Punjab Grill",
+                        "Molecule Air Bar and Kitchen",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.6,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.16194930000347085,
+            "ranking_changed": false
+        },
+        {
+            "query": "Which restaurants are in Tilak Nagar?",
+            "category": "location",
+            "expected": [
+                "Romeo Lane",
+                "Bella"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Romeo Lane",
+                        "Bella",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.16039570000066306,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find restaurants in Swaroop Nagar",
+            "category": "location",
+            "expected": [
+                "Sidewalk Bakehouse & Cafe"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.15911250000135624,
+            "ranking_changed": true
+        },
+        {
+            "query": "Which restaurants are in Fazalganj?",
+            "category": "location",
+            "expected": [
+                "Biryani By Kilo"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Bella",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Biryani By Kilo",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.15602639999997336,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find restaurants in Shastri Nagar",
+            "category": "location",
+            "expected": [
+                "Aviary Cocktail Nest"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Amritsari Haveli",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Aviary Cocktail Nest",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Sidewalk Bakehouse & Cafe"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.15108650000183843,
+            "ranking_changed": true
+        },
+        {
+            "query": "Which restaurants are in Ashok Nagar?",
+            "category": "location",
+            "expected": [
+                "Tamarind By Pristine"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Tamarind By Pristine",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Bella",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Tamarind By Pristine",
+                        "Romeo Lane",
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Aviary Cocktail Nest"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.15222949999952107,
+            "ranking_changed": true
+        },
+        {
+            "query": "Find restaurants in Lajpat Nagar",
+            "category": "location",
+            "expected": [
+                "Amritsari Haveli"
+            ],
+            "candidate_count": 10,
+            "methods": {
+                "RRF Before Reranking": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Bella",
+                        "Aviary Cocktail Nest",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                },
+                "CrossEncoder After Reranking": {
+                    "retrieved": [
+                        "Amritsari Haveli",
+                        "Sidewalk Bakehouse & Cafe",
+                        "Romeo Lane",
+                        "Aviary Cocktail Nest",
+                        "Bella"
+                    ],
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "mrr_at_5": 1.0,
+                        "hit_at_5": 1,
+                        "ndcg_at_5": 1.0
+                    }
+                }
+            },
+            "reranking_latency_seconds": 0.15285149999908754,
+            "ranking_changed": true
+        }
+    ]
+}

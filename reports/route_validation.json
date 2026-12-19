@@ -1,0 +1,128 @@
+﻿{
+    "total_cases": 15,
+    "passed": 15,
+    "failed": 0,
+    "route_accuracy": 100.0,
+    "results": [
+        {
+            "id": "RAG001",
+            "query": "What is Biryani By Kilo's rating and price?",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "restaurant",
+            "passed": true
+        },
+        {
+            "id": "RAG002",
+            "query": "Tell me about Molecule Air Bar and Kitchen",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "restaurant",
+            "passed": true
+        },
+        {
+            "id": "RAG003",
+            "query": "What is the rating of Aviary Cocktail Nest?",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "restaurant",
+            "passed": true
+        },
+        {
+            "id": "RAG004",
+            "query": "Which restaurant is the cheapest?",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "single",
+            "passed": true
+        },
+        {
+            "id": "RAG005",
+            "query": "Find restaurants rated above 4.5",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "filter",
+            "passed": true
+        },
+        {
+            "id": "RAG006",
+            "query": "Compare the cheapest and most expensive restaurants",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "comparison",
+            "passed": true
+        },
+        {
+            "id": "RAG007",
+            "query": "Which is the highest rated restaurant?",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "ranked",
+            "passed": true
+        },
+        {
+            "id": "RAG008",
+            "query": "What are the opening hours of Biryani By Kilo?",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "unsupported",
+            "passed": true
+        },
+        {
+            "id": "RAG009",
+            "query": "Give me the phone number of Punjab Grill",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "unsupported",
+            "passed": true
+        },
+        {
+            "id": "RAG010",
+            "query": "What is the exact street address of Romeo Lane?",
+            "expected_route": "structured",
+            "actual_route": "structured",
+            "structured_type": "unsupported",
+            "passed": true
+        },
+        {
+            "id": "RAG011",
+            "query": "I am looking for somewhere suitable for a relaxed evening. What restaurant options can you suggest from the available information?",
+            "expected_route": "llm",
+            "actual_route": "llm",
+            "structured_type": "not_applicable",
+            "passed": true
+        },
+        {
+            "id": "RAG012",
+            "query": "Help me understand the differences between the restaurant options in this dataset.",
+            "expected_route": "llm",
+            "actual_route": "llm",
+            "structured_type": "not_applicable",
+            "passed": true
+        },
+        {
+            "id": "RAG013",
+            "query": "I want to explore the range of dining choices represented in this restaurant collection. Summarize what the data tells me.",
+            "expected_route": "llm",
+            "actual_route": "llm",
+            "structured_type": "not_applicable",
+            "passed": true
+        },
+        {
+            "id": "RAG014",
+            "query": "Based on the available restaurant records, explain which options offer different combinations of price and ratings.",
+            "expected_route": "llm",
+            "actual_route": "llm",
+            "structured_type": "not_applicable",
+            "passed": true
+        },
+        {
+            "id": "RAG015",
+            "query": "Can you give me an overview of the variety of restaurants represented in the available records?",
+            "expected_route": "llm",
+            "actual_route": "llm",
+            "structured_type": "not_applicable",
+            "passed": true
+        }
+    ]
+}
