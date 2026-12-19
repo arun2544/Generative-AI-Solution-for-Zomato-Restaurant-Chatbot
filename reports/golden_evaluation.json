@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:45:21.254374+00:00",
+  "generated_at": "2026-12-19T20:38:32.350442+00:00",
   "dataset": "evals\\datasets\\rag_golden_dataset_expanded.json",
   "summary": {
     "factual_evaluation_cases": 1,
@@ -16,7 +16,7 @@
     "abstention_passed": 8,
     "abstention_accuracy": 100.0,
     "llm_cases": 1,
-    "average_llm_latency_ms": 1643.39
+    "average_llm_latency_ms": 1468.43
   },
   "results": [
     {
@@ -1013,7 +1013,7 @@
       "route_pass": true,
       "expected_behavior": "answer_from_dataset",
       "structured_type": null,
-      "answer": "**Cuisines represented across the Kanpur restaurants**\n\n- Italian  \n- Continental  \n- North Indian  \n- Biryani  \n- Chinese  \n- Sushi  \n- Salad  \n- Desserts  \n- Mughlai  \n- Asian  \n- Pizza  \n- Seafood  \n- Mexican  \n- Bakery  \n- Coffee  \n- Beverages  \n- Fast Food  \n\nThese cuisines are offered by the five listed restaurants, each with its own rating that can serve as a simple ranking indicator.",
+      "answer": "**Cuisines represented across the five Kanpur restaurants**\n\n- Italian  \n- Continental  \n- North Indian  \n- Biryani  \n- Chinese  \n- Sushi  \n- Salad  \n- Desserts  \n- Mughlai  \n- Asian  \n- Pizza  \n- Seafood  \n- Mexican  \n- Bakery  \n- Coffee & Beverages  \n- Fast Food  \n\nThese cuisines are spread across the restaurants, with some overlap (e.g., Italian and Continental appear in multiple places). The ratings (ranging from 3.6 to 4.9) can give a sense of relative quality, but they do not indicate overall popularity.",
       "expected_output": "The collection represents cuisines including North Indian, Biryani, Chinese, Italian, Continental, Mughlai, Asian, Kebab, Sushi, Mexican and several others.",
       "abstention_pass": true,
       "checks": [
@@ -1050,7 +1050,7 @@
       ],
       "deterministic_pass": true,
       "passed": true,
-      "latency_ms": 1643.39,
+      "latency_ms": 1468.43,
       "retrieval_context": "Available restaurant information:\n\nRestaurant: Romeo Lane\nRating: 3.6\nPrice: ₹1800.0 for two\nCuisine: Italian, Continental, North Indian, Biryani, Chinese, Sushi, Salad, Desserts\nLocation: Tilak Nagar\nZomato URL: https://www.zomato.com/kanpur/romeo-lane-tilak-nagar/info\n\nRestaurant: Tamarind By Pristine\nRating: 4.1\nPrice: ₹2100.0 for two\nCuisine: North Indian, Mughlai, Chinese, Continental, Asian, Biryani, Desserts, Sushi\nLocation: Ashok Nagar\nZomato URL: https://www.zomato.com/kanpur/tamarind-by-pristine-ashok-nagar/info\n\nRestaurant: Aviary Cocktail Nest\nRating: 4.9\nPrice: ₹1500.0 for two\nCuisine: North Indian, Biryani, Italian, Asian, Pizza, Desserts\nLocation: Shastri Nagar\nZomato URL: https://www.zomato.com/kanpur/aviary-cocktail-nest-shastri-nagar/info\n\nRestaurant: Sidewalk Bakehouse & Cafe\nRating: 4.2\nPrice: ₹1300.0 for two\nCuisine: Continental, Seafood, Italian, Mexican, Bakery, Desserts, Coffee, Beverages\nLocation: Swaroop Nagar\nZomato URL: https://www.zomato.com/kanpur/sidewalk-bakehouse-cafe-swaroop-nagar/info\n\nRestaurant: Waterside - The Landmark Hotel\nRating: 4.3\nPrice: ₹3000.0 for two\nCuisine: North Indian, Chinese, Fast Food, Continental, Beverages, Desserts\nLocation: Mall Road\nZomato URL: https://www.zomato.com/kanpur/waterside-the-landmark-hotel-mall-road/info\n\n",
       "retrieved_restaurants": [
         {
@@ -1114,9 +1114,9 @@
         "status": "EVALUATED",
         "version": 2,
         "passed": true,
-        "passed_checks": 1,
-        "total_checks": 1,
-        "not_applicable_checks": 5,
+        "passed_checks": 2,
+        "total_checks": 2,
+        "not_applicable_checks": 4,
         "score": 1.0,
         "checks": {
           "cuisine_claims": {
@@ -1145,10 +1145,13 @@
             "unsupported": []
           },
           "numeric_claims": {
-            "status": "NOT_APPLICABLE",
-            "passed": null,
+            "status": "PASS",
+            "passed": true,
             "detail": "Decimal numbers checked against retrieved ratings and prices.",
-            "mentioned": [],
+            "mentioned": [
+              "3.6",
+              "4.9"
+            ],
             "unsupported": []
           },
           "rating_claims": {

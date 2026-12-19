@@ -27,3 +27,9 @@ archive/
 *_before_*.py
 *_before_*.csv
 *_damaged_backup.py
+
+# DeepEval temporary files
+.deepeval/
+**/__pycache__/
+*.pyc
+*.groq-backup
