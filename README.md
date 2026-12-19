@@ -1,146 +1,80 @@
-# 🍽️ Zomato Restaurant Chatbot — Advanced RAG System
+# 🍽️ Zomato Restaurant Chatbot – RAG System
 
-An AI-powered restaurant discovery chatbot for Kanpur, Uttar Pradesh, built using **Retrieval-Augmented Generation (RAG)**. The system combines semantic search, BM25 keyword retrieval, Reciprocal Rank Fusion (RRF), and Cross-Encoder reranking to retrieve relevant restaurant information and generate context-aware responses using Groq LLMs.
+An AI-powered restaurant chatbot for Kanpur, Uttar Pradesh. It uses Retrieval-Augmented Generation (RAG) to answer restaurant-related questions using a structured restaurant dataset.
 
-The project also includes a dedicated evaluation framework with golden datasets, retrieval benchmarks, factual claim validation, and LLM-based answer quality evaluation.
-
----
+The system combines semantic search, BM25 keyword search, hybrid retrieval, and Cross-Encoder reranking to find relevant information and generate answers using Groq LLMs.
 
 ## 🚀 Key Features
 
-- **RAG-based Question Answering:** Answers natural-language questions using restaurant data.
-- **Semantic Search:** Uses Sentence Transformers embeddings with FAISS.
-- **Keyword Search:** BM25 retrieves documents based on lexical relevance.
-- **Hybrid Retrieval:** Combines semantic and keyword search using Reciprocal Rank Fusion (RRF).
-- **Cross-Encoder Reranking:** Reorders retrieved results based on query-document relevance.
-- **Structured Query Handling:** Handles supported restaurant queries through deterministic routes.
-- **Hallucination Control:** Includes unsupported-query handling and factual claim validation.
-- **LLM Integration:** Uses Groq API with `openai/gpt-oss-20b`.
-- **Evaluation Framework:** Golden datasets, retrieval metrics, reranking benchmarks, and DeepEval-based answer quality evaluation.
-- **Evaluation Dashboard:** Generates reports and visualizations for system performance.
-
----
+- **RAG-based Chatbot:** Answers natural-language restaurant queries.
+- **Semantic Search:** Uses Sentence Transformers and FAISS.
+- **Keyword Search:** Uses BM25 for keyword-based retrieval.
+- **Hybrid Retrieval:** Combines search results using Reciprocal Rank Fusion (RRF).
+- **Reranking:** Uses a Cross-Encoder to improve retrieval relevance.
+- **Query Routing:** Handles supported queries through structured routes.
+- **Factual Validation:** Checks generated claims against restaurant data.
+- **Evaluation:** Includes golden datasets, retrieval benchmarks, and DeepEval metrics.
 
 ## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
     A[User Query] --> B[Query Processing]
-    B --> C[Intent / Route Handling]
-
-    C --> D[Structured Query Handling]
+    B --> C[Intent and Route Handling]
+    C --> D[Structured Query]
     C --> E[RAG Retrieval]
-
-    E --> F[Semantic Search - FAISS]
+    E --> F[FAISS Semantic Search]
     E --> G[BM25 Keyword Search]
-
-    F --> H[Reciprocal Rank Fusion]
+    F --> H[RRF Hybrid Retrieval]
     G --> H
-
     H --> I[Cross-Encoder Reranking]
-
     D --> J[Context Assembly]
     I --> J
-
     J --> K[Groq LLM]
-    K --> L[Generated Response]
-    L --> M[User]
+    K --> L[Final Response]
 ```
-
----
 
 ## 🧠 Retrieval Pipeline
 
-### 1. Semantic Retrieval
+1. **Semantic Search:** Converts queries and restaurant information into embeddings using `all-MiniLM-L6-v2` and searches with FAISS.
+2. **Keyword Search:** Uses BM25 to find relevant restaurant information based on keywords.
+3. **Hybrid Search:** Combines both rankings using Reciprocal Rank Fusion.
+4. **Reranking:** Uses `cross-encoder/ms-marco-MiniLM-L-6-v2` to reorder relevant documents.
+5. **Response Generation:** Sends the retrieved context to the Groq LLM.
 
-- Embedding model: `all-MiniLM-L6-v2`
-- Converts restaurant information and user queries into vector representations.
-- FAISS performs similarity search.
-- Uses normalized embeddings and inner-product similarity.
+## 📊 Evaluation Results
 
-### 2. Keyword Retrieval
-
-- Implements BM25 using `rank-bm25`.
-- Retrieves documents based on keyword relevance.
-- Helps capture exact restaurant names, cuisines, and other important terms.
-
-### 3. Hybrid Retrieval — Reciprocal Rank Fusion
-
-Combines semantic and keyword retrieval rankings using RRF.
-
-The fusion score is calculated as:
-
-\[
-RRF(d)=\sum_{r \in R}\frac{1}{k+rank_r(d)}
-\]
-
-Where:
-
-- \(d\): Retrieved document.
-- \(R\): Retrieval result lists.
-- \(k\): Ranking constant.
-- \(rank_r(d)\): Rank of document in a retrieval list.
-
-This combines complementary retrieval signals instead of relying on a single search method.
-
-### 4. Cross-Encoder Reranking
-
-- Model: `cross-encoder/ms-marco-MiniLM-L-6-v2`
-- Evaluates query-document pairs.
-- Reorders retrieved candidates according to relevance.
-- Improves the quality of context passed to the generation stage.
-
-### 5. Response Generation
-
-The selected context is passed to the Groq-hosted LLM to generate a natural-language response grounded in retrieved restaurant information.
-
----
-
-## 📊 Evaluation Framework
-
-A dedicated evaluation pipeline measures retrieval quality, routing correctness, factual accuracy, and generated answer quality.
-
-### Evaluation Components
-
-| Component | Purpose |
-|---|---|
-| Golden Dataset | Tests expected chatbot behavior |
-| Route Validation | Checks query routing correctness |
-| Retrieval Evaluation | Measures retrieval performance |
-| Reranking Evaluation | Compares retrieval before and after reranking |
-| Factual Claim Evaluation | Checks factual claims against available data |
-| DeepEval | Evaluates generated answer quality |
-| Evaluation Dashboard | Visualizes benchmark results |
-
-### Golden Dataset Results
-
-Latest recorded evaluation:
+### Golden Dataset
 
 | Metric | Result |
 |---|---:|
-| Total Golden Cases | 30 |
-| Deterministic Passed | 30/30 |
-| Deterministic Accuracy | 100% |
+| Test Cases | 30 |
+| Deterministic Tests Passed | 30/30 |
 | Route Accuracy | 100% |
-| Abstention Accuracy | 100% |
-| Factual Claim Accuracy | 100% |
+| Abstention Tests Passed | 8/8 |
 | LLM Evaluation Cases | 1 |
-| Average LLM Latency | 1643.39 ms |
 
 ### DeepEval Results
 
-For the evaluated LLM response:
-
 | Metric | Score | Result |
 |---|---:|---|
+| Answer Relevancy | 0.864 | PASS |
 | Faithfulness | 1.000 | PASS |
-| Answer Relevancy | 1.000 | PASS |
-| Hallucination | 1.000 | PASS |
-| Contextual Relevancy | Not Run | Disabled |
+| Correctness | 0.900 | PASS |
 
-**Note:** These are results from the current evaluation run, not a guarantee of production performance. The golden dataset contains 30 cases, and only one case was evaluated through the LLM route. Contextual relevancy was disabled due to structured JSON compatibility issues with the judge model.
+*DeepEval results are based on one LLM test case. They should not be interpreted as overall chatbot accuracy.*
 
----
+### Retrieval Metrics
+
+The retrieval benchmark compares:
+
+- FAISS Exact
+- FAISS HNSW
+- BM25
+- RRF Hybrid
+- Cross-Encoder
+
+Metrics: Precision@5, Recall@5, MRR@5, Hit@5, and NDCG@5.
 
 ## 🛠️ Technology Stack
 
@@ -151,18 +85,12 @@ For the evaluated LLM response:
 | LLM Provider | Groq |
 | LLM | `openai/gpt-oss-20b` |
 | Embeddings | Sentence Transformers |
-| Embedding Model | `all-MiniLM-L6-v2` |
-| Vector Database | FAISS |
-| Keyword Retrieval | BM25 |
-| Hybrid Retrieval | Reciprocal Rank Fusion |
+| Vector Search | FAISS |
+| Keyword Search | BM25 |
+| Hybrid Retrieval | RRF |
 | Reranking | Cross-Encoder |
-| Evaluation | DeepEval |
+| Evaluation | DeepEval, Custom Evaluation Scripts |
 | Data Processing | Pandas, NumPy |
-| Visualization | Matplotlib |
-| Environment Management | Python Virtual Environment |
-| Version Control | Git and GitHub |
-
----
 
 ## 📁 Project Structure
 
@@ -171,37 +99,24 @@ zomato-rag-chatbot/
 ├── app.py
 ├── main.py
 ├── requirements.txt
-├── pytest.ini
-├── .gitignore
 ├── backend/
 ├── data/
 ├── scraper/
 ├── src/
 ├── evals/
 │   ├── datasets/
-│   │   ├── rag_golden_dataset.json
-│   │   ├── rag_golden_dataset_expanded.json
-│   │   └── retrieval_dataset.json
 │   ├── deepeval/
-│   │   ├── evaluation_summary.py
-│   │   ├── eval_all_metrics.py
-│   │   ├── prepare_dataset.py
-│   │   └── results.jsonl
 │   ├── factual_claim_eval.py
 │   ├── groq_judge.py
 │   ├── retrieval_eval.py
 │   └── run_golden_evaluation.py
 ├── reports/
 │   ├── graphs/
-│   │   ├── retrieval_comparison.png
-│   │   └── retrieval_latency.png
 │   ├── golden_evaluation.json
 │   └── retrieval_evaluation.json
-├── scripts/
 └── archive/
     └── evals_backups/
 ```
----
 
 ## ⚙️ Installation and Setup
 
@@ -213,20 +128,11 @@ git clone https://github.com/arun2544/Generative-AI-Solution-for-Zomato-Restaura
 cd Generative-AI-Solution-for-Zomato-Restaurant-Chatbot
 ```
 
-### 2. Create a Virtual Environment
-
-**Windows:**
+### 2. Create Virtual Environment
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-```
-
-**Linux / macOS:**
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
 ```
 
 ### 3. Install Dependencies
@@ -237,16 +143,14 @@ pip install -r requirements.txt
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-Obtain your API key from [Groq Console](https://console.groq.com/).
-
-**Important:** Never commit your `.env` file or expose your API key.
+Get your API key from [Groq Console](https://console.groq.com/).
 
 ### 5. Run the Application
 
@@ -254,104 +158,62 @@ Obtain your API key from [Groq Console](https://console.groq.com/).
 python -m streamlit run app.py
 ```
 
-Open the local Streamlit URL displayed in your terminal.
-
----
-
 ## 🧪 Running Evaluations
 
-### Run Golden Dataset Evaluation
+Run the golden evaluation:
 
 ```bash
 python -m evals.run_golden_evaluation
 ```
 
-This executes the golden evaluation pipeline and generates a JSON report.
-
-### Run Retrieval Evaluation
+Run the retrieval benchmark:
 
 ```bash
 python -m evals.retrieval_eval
 ```
 
-### Run Reranking Evaluation
+Run DeepEval dataset preparation:
 
 ```bash
-python -m evals.reranking_eval
+python -m evals.deepeval.prepare_dataset
 ```
 
-### Generate Evaluation Dashboard
+Run DeepEval metrics:
 
 ```bash
-python -m evals.generate_dashboard
+python -m evals.deepeval.eval_all_metrics
 ```
-
-Generated evaluation reports and visualizations are stored in the `reports/` directory.
-
----
 
 ## 📍 Dataset
 
-The project currently uses a structured restaurant dataset containing 10 Kanpur restaurants.
+The project uses a structured dataset of 10 restaurants in Kanpur, containing:
 
-The dataset includes:
-
-- Restaurant names
-- Ratings
-- Price information
-- Cuisine categories
-- Restaurant locations
-- Restaurant links
+- Restaurant names and ratings
+- Prices and cuisines
+- Locations and restaurant links
 - Image URLs
 
-The dataset is stored in:
-
-```text
-data/restaurant_data.csv
-```
-
-The chatbot's answers are limited to the information available in this dataset. Restaurant details may change over time.
-
----
-
-## 🔍 Example Queries
-
-Try asking:
-
-- Recommend the best-rated restaurants in Kanpur.
-- Find North Indian restaurants.
-- Which restaurants are available in Mall Road?
-- Compare restaurants based on ratings.
-- Find restaurants within a particular price range.
-- Show restaurants offering multiple cuisines.
-- Tell me about Molecule Air Bar and Kitchen.
-
----
+Dataset location: `data/restaurant_data.csv`
 
 ## 🔮 Future Improvements
 
-- Expand the restaurant dataset across multiple cities.
-- Add a larger and more diverse golden evaluation dataset.
+- Expand the restaurant dataset.
+- Improve retrieval accuracy.
+- Add more golden evaluation cases.
 - Enable contextual relevancy evaluation.
-- Improve query rewriting and retrieval optimization.
-- Add conversation memory for multi-turn queries.
-- Introduce automated regression testing.
-- Deploy the application using Docker and a cloud platform.
-- Add monitoring and LLM observability.
-
----
+- Add conversation memory.
+- Implement automated evaluation and monitoring.
+- Deploy the application.
 
 ## 👨‍💻 Author
 
 **Arun Kumar**
 
-B.Tech, Aerospace Engineering — IIT Kanpur
+B.Tech, Aerospace Engineering – IIT Kanpur
 
-Interested in Artificial Intelligence, Machine Learning, Generative AI, and Agentic AI.
+Interested in AI, Machine Learning, Generative AI, and Agentic AI.
 
 - GitHub: [@arun2544](https://github.com/arun2544)
-- Project Repository: [Zomato Restaurant Chatbot](https://github.com/arun2544/Generative-AI-Solution-for-Zomato-Restaurant-Chatbot)
+- Project: [Zomato Restaurant Chatbot](https://github.com/arun2544/Generative-AI-Solution-for-Zomato-Restaurant-Chatbot)
 
----
-
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find this project useful, consider giving it a star!
