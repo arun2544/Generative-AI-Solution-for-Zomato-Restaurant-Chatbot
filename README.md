@@ -23,49 +23,28 @@ The project also includes a dedicated evaluation framework with golden datasets,
 
 ## 🏗️ System Architecture
 
-```text
-                 USER QUERY
-                      |
-                      v
-              Query Processing
-                      |
-                      v
-             Intent / Route Handling
-                      |
-          +-----------+-----------+
-          |                       |
-          v                       v
-   Structured Queries       RAG Retrieval
-          |                       |
-          |              +--------+--------+
-          |              |                 |
-          |              v                 v
-          |        Semantic Search     BM25 Search
-          |           (FAISS)          (Keyword)
-          |              |                 |
-          |              +--------+--------+
-          |                       |
-          |                       v
-          |                Reciprocal Rank
-          |                   Fusion
-          |                       |
-          |                       v
-          |                Cross-Encoder
-          |                  Reranking
-          |                       |
-          +-----------+-----------+
-                      |
-                      v
-               Context Assembly
-                      |
-                      v
-                 Groq LLM
-                      |
-                      v
-              Generated Response
-                      |
-                      v
-                  USER
+```mermaid
+flowchart TD
+    A[User Query] --> B[Query Processing]
+    B --> C[Intent / Route Handling]
+
+    C --> D[Structured Query Handling]
+    C --> E[RAG Retrieval]
+
+    E --> F[Semantic Search - FAISS]
+    E --> G[BM25 Keyword Search]
+
+    F --> H[Reciprocal Rank Fusion]
+    G --> H
+
+    H --> I[Cross-Encoder Reranking]
+
+    D --> J[Context Assembly]
+    I --> J
+
+    J --> K[Groq LLM]
+    K --> L[Generated Response]
+    L --> M[User]
 ```
 
 ---
