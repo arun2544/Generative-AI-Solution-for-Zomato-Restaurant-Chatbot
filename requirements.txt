@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+sentence-transformers
+torch
+torchvision
+groq
+python-dotenv
+beautifulsoup4
+selenium
